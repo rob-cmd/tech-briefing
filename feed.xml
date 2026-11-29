@@ -4,8 +4,72 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-11-28T04:03:51Z</updated>
+  <updated>2026-11-29T04:02:57Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Ashby's law of requisite variety · Bidirectional typing · Hyrum's law</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-11-29.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-11-29.md"/>
+    <updated>2026-11-29T04:02:57Z</updated>
+    <content type="html"><![CDATA[
+<h2>Ashby's law of requisite variety</h2>
+<p><em>A controller can only handle as many disturbances as it has distinct responses.</em></p>
+<h3>What it is</h3>
+<p>Imagine balancing a broom on your hand. If you only correct the front-back tilt, the broom still falls sideways. Your control has fewer possible moves than the broom has ways to go wrong. Ashby's law says this is a rule, not bad luck: a regulator needs at least as much variety as the disturbances it faces.</p>
+<h3>Where it comes from</h3>
+<p>W. Ross Ashby, a British psychiatrist and cybernetician, stated it in 1956 in <em>An Introduction to Cybernetics</em>. He wanted a measurable answer to what regulation requires. He ties it to Shannon's information theory: a regulator is limited like a communication channel.</p>
+<h3>Why it came up</h3>
+<p>A blog post by Lorin Hochstein uses the broom example. Engineers build automatic control into infrastructure, but cannot foresee every state the system will reach. People can imagine more states and revise their mental models during an incident, so they supply the variety the software lacks.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>"Variety" means the number of distinguishable states or actions.</li>
+<li>The variety left in the outcomes can only be pushed down by the regulator's own variety.</li>
+<li>Ashby's phrase: "only variety in R can force down the variety due to D; variety can destroy variety."</li>
+<li>A controller simpler than what it controls cannot regulate it perfectly.</li>
+</ul>
+<p><strong>Source:</strong> <a href="http://pespmc1.vub.ac.be/books/IntroCyb.pdf">Ashby (1956), An Introduction to Cybernetics, ch. 11 "Requisite Variety"</a>, book</p>
+<p><strong>Surfaced in:</strong> <a href="https://surfingcomplexity.blog/2020/01/18/there-is-no-escape-from-ashbys-law/">Hochstein, There is no escape from Ashby's Law</a></p>
+<p><strong>Related:</strong> Cybernetics, good regulator theorem</p>
+<hr/>
+<h2>Bidirectional typing</h2>
+<p><em>A type checker that alternates between checking against a known type and working one out.</em></p>
+<h3>What it is</h3>
+<p>Two jobs meet in a type checker. "Checking" verifies code against a type you already know. "Synthesis" works out the type from the code. Take `let f = fun x -&gt; x + 1`: if the context says `f` must be `int -&gt; int`, checking pushes `int` down into the body. Without that, synthesis builds the type up from the pieces. Switching between the two modes keeps annotations few.</p>
+<h3>Where it comes from</h3>
+<p>Pierce and Turner's "Local Type Inference" (2000) is an early well-known use. Dunfield and Krishnaswami surveyed the field in 2019. Full type inference breaks down for rich type features, and bidirectional rules avoid that while still saving annotations.</p>
+<h3>Why it came up</h3>
+<p>A Hacker News thread discusses the "Typechecker Zoo", a site of small type-system implementations. The article calls bidirectional checking a practical middle ground. Commenters argue about what the term really means and whether languages like Go or Rust truly use it, or just have inference.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Two modes: check (type goes in) and synthesize (type comes out).</li>
+<li>Annotations are needed only at a few spots, such as function definitions.</li>
+<li>It scales to features where full inference is undecidable.</li>
+<li>Errors are reported closer to where the mistake is.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/1908.05839">Dunfield, Krishnaswami (2019), Bidirectional Typing</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://frontpage-app.vercel.app/news/44916339">Hacker News: Typechecker Zoo</a></p>
+<p><strong>Related:</strong> Hindley-Milner inference, local type inference</p>
+<hr/>
+<h2>Hyrum's law</h2>
+<p><em>With enough users, every observable behaviour of a system gets depended on by someone.</em></p>
+<h3>What it is</h3>
+<p>You publish a function and promise only that it returns a list. You never promise the order. A few years on, many programs quietly rely on that order anyway. Now changing it breaks them. The contract said one thing; the behaviour people could observe said another.</p>
+<h3>Where it comes from</h3>
+<p>Hyrum Wright noticed it while changing Google's C++ libraries, where small changes broke distant code. Titus Winters named it "Hyrum's law". It describes why compatibility is hard once an API has many users.</p>
+<h3>Why it came up</h3>
+<p>Simon Willison quoted the law on his weblog in 2018, taken from a brandur.org piece on Go's HTTP/2 support. The point there is that the written contract is not what users actually depend on.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Order, timing, error messages and defaults all count as observable.</li>
+<li>The more users, the likelier any quirk is relied on.</li>
+<li>The contract describes intent; usage defines the real interface.</li>
+<li>Also called the law of implicit interfaces.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.hyrumslaw.com/">Wright, Hyrum's Law</a>, essay</p>
+<p><strong>Surfaced in:</strong> <a href="https://simonwillison.net/2018/Aug/11/hyrums-law/">Simon Willison, Hyrum's Law (2018)</a></p>
+<p><strong>Related:</strong> Postel's law, semantic versioning</p>
+]]></content>
+  </entry>
   <entry>
     <title>Liquid types · Aleatoric vs. epistemic uncertainty · Disconfirmed expectancy</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-11-28.md</id>
