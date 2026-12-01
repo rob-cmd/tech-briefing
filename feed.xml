@@ -4,8 +4,70 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-11-30T04:03:24Z</updated>
+  <updated>2026-12-01T04:03:27Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Looped transformers · Read-your-writes · Market signaling</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-01.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-01.md"/>
+    <updated>2026-12-01T04:03:27Z</updated>
+    <content type="html"><![CDATA[
+<h2>Looped transformers</h2>
+<p><em>A language model that reruns the same layers several times to think deeper.</em></p>
+<h3>What it is</h3>
+<p>A normal transformer sends a token through its layers once, each layer with its own weights. A looped transformer sends it through a group of layers several times, reusing the same weights. Example: a model runs its middle layers three times per token. It gets more depth without more parameters.</p>
+<h3>Where it comes from</h3>
+<p>The Universal Transformer (Dehghani and colleagues, 2018) combined the Transformer's parallelism with the repeated-step idea of recurrent networks. Plain Transformers failed at simple tasks like copying strings or logical inference on longer inputs. The authors also added a per-position halting mechanism, so some tokens get more passes than others.</p>
+<h3>Why it came up</h3>
+<p>Simon Willison's post on GLM-5.4 notes that it is Z.ai's first looped model: "a group of weight-shared layers runs for multiple iterations." He had seen a second looped model, Inkling 2 Mini, in the same week. He does not judge whether the design helps. He only points out that it is showing up.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Depth comes from repetition, not from adding new layers.</li>
+<li>Parameter count stays the same, so the model stays small.</li>
+<li>Reasoning happens in hidden states, not in written-out chain-of-thought text.</li>
+<li>A halting rule can decide how many loops each token needs.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/1807.03819">Dehghani et al. (2018), Universal Transformers</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://simonwillison.net/2026/Nov/23/glm-54/">Simon Willison, GLM-5.4: Toward Generalized Coding with Our First Loop Transformer</a></p>
+<p><strong>Related:</strong> Recurrent neural networks, adaptive computation time</p>
+<h2>Read-your-writes (session guarantees)</h2>
+<p><em>After you write something, your own later reads must show it, even on a replica.</em></p>
+<h3>What it is</h3>
+<p>Data is often copied to several servers, and the copies lag behind each other. You change your password, then log in, and the login hits a stale copy. You get "invalid password" for a password you just set. Read-your-writes forbids this: your read must include your earlier write.</p>
+<h3>Where it comes from</h3>
+<p>Douglas Terry and colleagues at Xerox PARC described it in 1994 for the Bayou system. They named four "session guarantees" that can be asked for separately. The problem was that copies can look inconsistent "even when only a single user or application is making data modifications."</p>
+<h3>Why it came up</h3>
+<p>Willison's note on PostgreSQL 19 calls <code>WAIT FOR LSN</code> his favourite new feature. The app stores the log position of its write, for example in a cookie. A standby waits until it has replayed up to that position, then answers the read. He adds that Wikipedia's MediaWiki does a hand-built version of the same thing on MySQL.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>The formal rule: if read R follows write W in a session, W is visible to R.</li>
+<li>The guarantee covers one session, not everyone. That is why it is cheap.</li>
+<li>Tracking a position marker is enough to enforce it.</li>
+<li>The other three guarantees are monotonic reads, monotonic writes, and writes follow reads.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.cs.cornell.edu/courses/cs734/2000FA/cached%20papers/SessionGuaranteesPDIS_1.html">Terry et al. (1994), Session Guarantees for Weakly Consistent Replicated Data</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://simonwillison.net/2026/Nov/19/postgresql-19/">Simon Willison, PostgreSQL 19 Released</a></p>
+<p><strong>Related:</strong> Eventual consistency, causal consistency</p>
+<h2>Market signaling</h2>
+<p><em>When quality can't be seen, a costly, visible act can stand in for it.</em></p>
+<h3>What it is</h3>
+<p>An employer cannot see how productive an applicant will be. A degree can be seen. Spence asks what makes the degree informative. Example: a degree tells little if it is equally easy for everyone to get. It tells a lot if it is much harder for weak candidates.</p>
+<h3>Where it comes from</h3>
+<p>Michael Spence wrote "Job Market Signaling" in 1973, from his 1972 Harvard thesis. He saw hiring as an investment under uncertainty: "to hire someone ... is frequently to purchase a lottery." He split visible traits into signals, which a person can change, like education, and indices, which they cannot, like race or sex.</p>
+<h3>Why it came up</h3>
+<p>Daniel Lemire writes that "writing a paper is no longer a signal of high ability," because AI agents now produce full papers cheaply. He is an editor and has seen submissions jump. His point is that a signal only works while it is hard to produce.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>A signal is an observable attribute the person can alter at some cost.</li>
+<li>An index is observable but unalterable.</li>
+<li>Employers' beliefs about what signals mean shape wages, and those beliefs feed back on who buys the signal.</li>
+<li>When the cost of a signal collapses, its meaning can collapse too.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://competitionandappropriation.econ.ucla.edu/wp-content/uploads/sites/95/2017/08/Spence1973.pdf">Spence (1973), Job Market Signaling</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/">Daniel Lemire, Writing a paper is no longer a signal</a></p>
+<p><strong>Related:</strong> Information asymmetry, costly signaling</p>
+]]></content>
+  </entry>
   <entry>
     <title>Pace layers · Sparse autoencoders · E-graphs</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-11-30.md</id>
