@@ -4,8 +4,70 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-01T04:03:27Z</updated>
+  <updated>2026-12-02T04:03:29Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Gradual typing · Micromort · Abliteration</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-02.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-02.md"/>
+    <updated>2026-12-02T04:03:29Z</updated>
+    <content type="html"><![CDATA[
+<h2>Gradual typing</h2>
+<p><em>Type checking you can switch on bit by bit, inside one program.</em></p>
+<h3>What it is</h3>
+<p>A gradual type system lets you mix typed and untyped code in the same program. A special type, often written <code>?</code> or <code>Any</code>, means "not known yet". Example: you start a Python script with no annotations, then add types to one function. Only that function gets checked strictly.</p>
+<h3>Where it comes from</h3>
+<p>Jeremy Siek and Walid Taha described it in 2006. Static typing catches errors early. Dynamic typing is quick to write. Nobody had a sound formal system that let a programmer move between the two. Their idea: the type system only has to catch clashes between the parts of types that are known.</p>
+<h3>Why it came up</h3>
+<p>Astral's post on ty 1.0, a Python type checker, says it is built on "gradual and set-theoretic typing". It treats the result of an untyped call as <code>Unknown</code> and can warn when a function returns <code>Any</code>. The post also says ty is "stricter in some places and more permissive in others".</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Unannotated parts get the unknown type, which fits with any other type.</li>
+<li>Checking happens only where both sides are known.</li>
+<li>Fully annotated programs behave like an ordinary static language.</li>
+<li>Dynamism is "pay-as-you-go": you pay its cost only where you use it.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.schemeworkshop.org/2006/13-siek.pdf">Siek and Taha (2006), Gradual Typing for Functional Languages</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://astral.sh/blog/ty-1.0">Astral, ty 1.0: Fast Python type checker and language server</a></p>
+<p><strong>Related:</strong> Bidirectional typing, Soundness</p>
+<h2>Micromort</h2>
+<p><em>A one-in-a-million chance of dying, used as a unit to compare risks.</em></p>
+<h3>What it is</h3>
+<p>A micromort is a risk of death of one in a million. It puts different risks on one scale. Example: driving about 1,000 km in Britain carries roughly one micromort. So does a few hours of an average 30-year-old's ordinary life in the US.</p>
+<h3>Where it comes from</h3>
+<p>Ronald Howard, a Stanford decision analyst, proposed the unit around 1980. He wanted people to reason about small risks in medicine and daily life. A one-in-a-million figure is easier to say than 0.000001. His 1984 paper added "microdisability" for harms short of death. David Spiegelhalter later made the term popular.</p>
+<h3>Why it came up</h3>
+<p>A Hacker News thread linked a page that computes micromort values for flights, surgery, climbing and skydiving. It uses a 2024 US life table and gives a range for each value. It warns that figures describe the people who did each activity, not you in particular.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Small probabilities become easy to compare when scaled to a common unit.</li>
+<li>The unit measures risk per event, so you can add risks up.</li>
+<li>Micromorts count death only; microdisabilities cover lasting harm.</li>
+<li>Averages hide individual differences.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://doi.org/10.1287/mnsc.30.4.407">Howard (1984), On Fates Comparable to Death</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://hugo0.com/micromorts">Micromorts – visualizing your chances of dying doing everyday activities</a></p>
+<p><strong>Related:</strong> Value of a statistical life, Decision analysis</p>
+<h2>Abliteration</h2>
+<p><em>Switching off a model's refusals by deleting one direction from its internals.</em></p>
+<h3>What it is</h3>
+<p>Abliteration means removing one direction from a language model's internal activations. That direction carries the "refuse this request" signal. Without it, the model stops refusing harmful requests. Adding the direction to a harmless request makes the model refuse that instead.</p>
+<h3>Where it comes from</h3>
+<p>Arditi and colleagues, including Neel Nanda, published this in 2024. They tested 13 open chat models. They found that refusal is mediated by a one-dimensional subspace. They concluded that safety fine-tuning is brittle, and that model internals can be used to steer behaviour.</p>
+<h3>Why it came up</h3>
+<p>The Hacker News front page listed a GitHub repository for Heretic. It changes model behaviour with no training. Its main use is suppressing refusals. It calls the method "directional ablation aka abliteration" and cites the 2024 paper. It can also steer other traits, such as sycophancy or response length.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>A concept like "refuse" can be a single direction in activation space.</li>
+<li>Projecting that direction out edits the weights, with no retraining.</li>
+<li>The same direction, added back, can trigger refusals.</li>
+<li>Behaviour that looks complex may be simple inside the model.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2406.11717">Arditi et al. (2024), Refusal in Language Models Is Mediated by a Single Direction</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://github.com/Vinay-Umrethe/heretic">Heretic repository (GitHub)</a></p>
+<p><strong>Related:</strong> Sparse autoencoders, Activation steering</p>
+]]></content>
+  </entry>
   <entry>
     <title>Looped transformers · Read-your-writes · Market signaling</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-01.md</id>
