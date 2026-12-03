@@ -4,8 +4,72 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-02T04:03:29Z</updated>
+  <updated>2026-12-03T04:03:41Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Tri-color marking · Rectification of names · Time-predictable architecture</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-03.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-03.md"/>
+    <updated>2026-12-03T04:03:41Z</updated>
+    <content type="html"><![CDATA[
+<h2>Tri-color marking</h2>
+<p><em>A garbage collector sorts objects white, grey, black so it can run alongside the program.</em></p>
+<h3>What it is</h3>
+<p>A garbage collector must find objects the program can no longer reach. Tri-color marking tracks this with three colors. White means not yet seen, grey means seen but its references are unchecked, black means fully checked. When no grey objects are left, every white object is garbage. Example: a program keeps running while the collector walks the object graph in the background.</p>
+<h3>Where it comes from</h3>
+<p>Edsger Dijkstra, Leslie Lamport and colleagues described it in 1975, published in 1978. Classic Lisp systems froze the whole program during collection. They wanted a second processor to collect concurrently. The colors gave them a way to prove it safe.</p>
+<h3>Why it came up</h3>
+<p>Go's blog post on its garbage collector says the team chose "a tri-color concurrent algorithm" so marking runs next to the application. It also explains the write barrier, code that runs on pointer writes during marking. Pauses fell from hundreds of milliseconds to under one.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Grey objects are the collector's to-do list.</li>
+<li>The program (the mutator) must not hide a white object behind a black one.</li>
+<li>A write barrier on pointer updates keeps that rule true.</li>
+<li>Marking ends when a scan finds no grey objects.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD05xx/EWD520.html">Dijkstra et al. (1975/1978), On-the-fly garbage collection: an exercise in cooperation</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://go.dev/blog/ismmkeynote">Go blog, Getting to Go: The Journey of Go's Garbage Collector (2018)</a></p>
+<p><strong>Related:</strong> Write barrier, Generational garbage collection</p>
+<hr/>
+<h2>Rectification of names</h2>
+<p><em>Confucius: fix how things are named first, and order in society follows.</em></p>
+<h3>What it is</h3>
+<p>Rectification of names (zhengming) is the idea that words must match what they name. If they do not, people cannot act well together. Example: calling a human work of art "content" treats it as an interchangeable product, and decisions follow that label.</p>
+<h3>Where it comes from</h3>
+<p>It comes from the Analects, passage 13.3, around 500 BCE. A disciple asks what Confucius would do first if he ran a state. He answers that he would use names properly. The Stanford Encyclopedia notes that Hall and Ames prefer "ordering of names", because names are used creatively and not only fixed to convention.</p>
+<h3>Why it came up</h3>
+<p>Ted Gioia's essay criticises the jargon of media executives, such as "verticals" and "value chain". He argues that such words hide what is really happening. He ends by asking for things to be called by their right names, citing Confucius.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Improper naming starts a chain: speech fails, affairs go unmanaged, people lose direction.</li>
+<li>Language does things as well as describing them.</li>
+<li>Names shape how people relate to each other.</li>
+<li>Scholars dispute whether "rectify" or "order" is the better reading.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://plato.stanford.edu/ENTRIES/chinese-logic-language/">Stanford Encyclopedia of Philosophy, Logic and Language in Early Chinese Philosophy</a>, reference</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this">Ted Gioia, Don't Trust People Who Talk Like This</a></p>
+<p><strong>Related:</strong> Euphemism, Sapir-Whorf hypothesis</p>
+<hr/>
+<h2>Time-predictable architecture</h2>
+<p><em>Processor design that makes the worst case fast and easy to analyze.</em></p>
+<h3>What it is</h3>
+<p>Ordinary processors aim to make the common case fast. Real-time systems, such as brakes, need a known upper bound on execution time (WCET). Caches, branch prediction and out-of-order execution make that bound hard to compute. A time-predictable processor drops or reshapes those features. Example: a cache that holds whole methods, so a miss can only happen at a call.</p>
+<h3>Where it comes from</h3>
+<p>Martin Schoeberl published the paper in 2009 at Vienna University of Technology. Static analysis of modern processors gave very pessimistic bounds. He proposed designing timing predictability in from the start, and tested it on a Java processor on an FPGA.</p>
+<h3>Why it came up</h3>
+<p>The Hacker News front page linked JOP, the Java Optimized Processor, which runs Java bytecode directly in hardware. Its page promises "predictable execution time for embedded real-time systems". Schoeberl's paper is the design argument behind it.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Execution history is what speeds up processors and what makes analysis hard.</li>
+<li>The paper's slogan: "Make the worst case fast and the whole system easy to analyze."</li>
+<li>Special caches for methods, stack and heap replace one general cache.</li>
+<li>Simple cores, one thread per core, instead of out-of-order tricks.</li>
+</ul>
+<p><strong>Source:</strong> <a href="http://www.jopdesign.com/doc/ca4rts.pdf">Schoeberl (2009), Time-Predictable Computer Architecture</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.jopdesign.com/">JOP - Java Optimized Processor</a></p>
+<p><strong>Related:</strong> Worst-case execution time (WCET) analysis, Hard real-time systems</p>
+]]></content>
+  </entry>
   <entry>
     <title>Gradual typing · Micromort · Abliteration</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-02.md</id>
