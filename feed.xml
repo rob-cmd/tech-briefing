@@ -4,8 +4,57 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-04T04:02:50Z</updated>
+  <updated>2026-12-05T04:00:00Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Intellectual debt · Merkle Tree Certificates · Inadequate equilibrium</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-05.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-05.md"/>
+    <updated>2026-12-05T04:00:00Z</updated>
+    <content type="html"><![CDATA[
+<h2>Intellectual debt</h2>
+<p><em>Using answers that work without understanding why, and owing that understanding later.</em></p>
+<h3>What it is</h3>
+<p>Intellectual debt is the gap between what we can do and what we understand. It builds up when we accept a result that works without working out why. Aspirin was sold for decades before anyone could explain how it relieves pain.</p>
+<h3>Where it comes from</h3>
+<p>Law professor Jonathan Zittrain coined it in 2019. He borrowed the shape of Ward Cunningham's "technical debt" (1992) and applied it to machine learning, which gives right answers without a theory behind them.</p>
+<h3>Why it came up</h3>
+<p>A Noema essay by O'Sullivan applies the idea to generative AI. Polished essays and reports used to signal that someone understood the topic. Now they can exist with nobody understanding them, and the cost lands on whoever relies on the work later. It cites studies where AI users felt faster but were slower, or scored worse once the tool was taken away.</p>
+<h3>Key ideas</h3>
+<ul><li>Working answers can outrun theory; that is the loan.</li><li>Like financial debt it compounds, since new work gets built on unexamined results.</li><li>Unlike financial debt, it is hard to measure or to schedule repayment.</li><li>Zittrain's own wording: we "accrue intellectual debt" when we skip the theories behind an answer.</li></ul>
+<p><strong>Source:</strong> <a href="https://cyber.harvard.edu/story/2019-07/intellectual-debt-great-power-comes-great-ignorance">Zittrain (2019), Intellectual Debt: With Great Power Comes Great Ignorance</a>, essay</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.noemamag.com/intellectual-debt-after-generative-ai/">Intellectual Debt After Generative AI (Noema)</a></p>
+<p><strong>Related:</strong> Technical debt, Opacity of machine learning models</p>
+<hr>
+<h2>Merkle Tree Certificates</h2>
+<p><em>Web certificates that prove themselves with a hash-tree path instead of many bulky signatures.</em></p>
+<h3>What it is</h3>
+<p>Today a site's certificate carries signatures from its issuer plus logging proofs. Merkle Tree Certificates change the order: the issuer first writes the certificate's description into an append-only log, then hands out a short proof that the entry is in the log's hash tree. Post-quantum signatures are large; the draft's own figure is about 7,260 extra bytes for logging proofs with ML-DSA-44.</p>
+<h3>Where it comes from</h3>
+<p>The design comes from browser and Cloudflare engineers (David Benjamin, Devon O'Brien, Bas Westerbaan, Luke Valenta, Filippo Valsorda) and is an IETF working-group draft, PLANTS. It aims to keep certificate logging affordable with shorter-lived certificates and large post-quantum keys.</p>
+<h3>Why it came up</h3>
+<p>Chrome's security team announced on 3 December 2026 that it will distrust P-256 certificate authority keys from 15 March 2027. The post says full post-quantum migration needs post-quantum authentication, via Merkle Tree Certificates, which Chrome plans to support early next year. It does not explain how they work; it only links to the draft.</p>
+<h3>Key ideas</h3>
+<ul><li>Log first, sign later: the log entry is the certificate's core.</li><li>Log entries hold hashes of keys, so they stay small however big the signatures get.</li><li>A Merkle inclusion proof shows an entry is in a batch without sending the whole log.</li><li>"Landmark" trees are pre-shipped to up-to-date clients, so some certificates need no signatures at all.</li></ul>
+<p><strong>Source:</strong> <a href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">Benjamin et al. (2026), Merkle Tree Certificates, IETF draft-ietf-plants-merkle-tree-certs</a>, standard</p>
+<p><strong>Surfaced in:</strong> <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Keeping HTTPS Connections Safe in Chrome (Google Security Blog)</a></p>
+<p><strong>Related:</strong> Certificate Transparency, Merkle tree</p>
+<hr>
+<h2>Inadequate equilibrium</h2>
+<p><em>A stable situation that is bad for everyone, yet no single actor can improve it.</em></p>
+<h3>What it is</h3>
+<p>An inadequate equilibrium is a system stuck in a stable state although a better stable state exists. Everyone may act sensibly, and it still fails. Take homeowners who resist new housing because scarcity keeps their property values high: each one's choice is rational, the result is a shortage.</p>
+<h3>Where it comes from</h3>
+<p>AI researcher Eliezer Yudkowsky developed it in his 2017 book of the same name. He asked when we should trust that experts and markets have already found the best options, and when a system can be broken in a way no insider will fix.</p>
+<h3>Why it came up</h3>
+<p>A blog post on avoiding embarrassment argues that intelligence alone solves few real problems. Its line: "What looks like collective stupidity is usually rational behavior at the individual level." That is close to the book's central claim, though the post does not name it.</p>
+<h3>Key ideas</h3>
+<ul><li>Three causes: decision-makers who do not benefit, missing information, and inferior Nash equilibria.</li><li>The third is the key one: broken in many places, so no one actor can fix it.</li><li>Individual rationality does not add up to collective adequacy.</li><li>Acting alone costs more than the actor gains, so the stuck state persists.</li></ul>
+<p><strong>Source:</strong> <a href="https://equilibriabook.com/molochs-toolbox/">Yudkowsky (2017), Inadequate Equilibria, ch. 3 &quot;Moloch&#x27;s Toolbox&quot;</a>, book</p>
+<p><strong>Surfaced in:</strong> <a href="https://tornikeo.com/avoiding-embarrassment/">Avoiding embarrassment is getting expensive</a></p>
+<p><strong>Related:</strong> Nash equilibrium, Coordination problem</p>
+]]></content>
+  </entry>
   <entry>
     <title>Lindy effect · Lethal trifecta · Tiny pointers</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-04.md</id>
