@@ -4,8 +4,57 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-05T04:00:00Z</updated>
+  <updated>2026-12-06T06:03:34Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Functional decision theory · Mutation testing · Access control without confidentiality (atproto spaces)</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-06.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-06.md"/>
+    <updated>2026-12-06T06:03:34Z</updated>
+    <content type="html"><![CDATA[
+<h2>Functional decision theory</h2>
+<p><em>A rule for choosing: act as the output of a decision procedure, not as a lone event.</em></p>
+<h3>What it is</h3>
+<p>Functional decision theory (FDT) says you should treat your choice as the output of a fixed formula that others may also compute or predict. You ask: which output of that formula gives the best result? Example: a predictor fills a box with money only if it foresees you taking one box. FDT takes one box, because the prediction and your choice come from the same procedure.</p>
+<h3>Where it comes from</h3>
+<p>Eliezer Yudkowsky and Nate Soares published it in 2017. They wanted one rule that does well on Newcomb's problem, the smoking lesion and Parfit's hitchhiker, where causal and evidential decision theory each fail somewhere.</p>
+<h3>Why it came up</h3>
+<p>A LessWrong post by Bentham's Bulldog argues FDT is vague and sometimes absurd. The vagueness: it is unclear when two algorithms count as "the same". The absurdity: in the "Bomb" case FDT tells you to walk into a bomb you already know is there, because being that kind of agent pays off overall.</p>
+<h3>Key ideas</h3>
+<ul><li>Your choice and a predictor's forecast of it can share one cause: your decision procedure.</li><li>Choose the best policy, not the best isolated act.</li><li>Wins on Newcomb-like problems, which rivals handle poorly.</li><li>Critics: no clear test for when two procedures are "the same", and some verdicts look irrational.</li></ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/1710.05060">Yudkowsky &amp; Soares (2017), Functional Decision Theory: A New Theory of Instrumental Rationality</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.lesswrong.com/posts/2ew3chEabxf8YySR5/functional-decision-theory-not-even-wrong-also-wrong">Functional decision theory: not even wrong, also wrong (LessWrong)</a></p>
+<p><strong>Related:</strong> Newcomb's problem, Causal decision theory</p>
+<hr>
+<h2>Mutation testing</h2>
+<p><em>Test your tests by planting small bugs and seeing whether anything notices.</em></p>
+<h3>What it is</h3>
+<p>A tool copies your program and changes one small thing, such as turning <code>age >= 18</code> into <code>age > 18</code>. This copy is a mutant. If your tests fail, the mutant is killed. If they still pass, it survived, and your tests have a blind spot at that exact spot. Tests that only check ages 5 and 30 let that mutant live; a test for 18 kills it.</p>
+<h3>Where it comes from</h3>
+<p>Richard DeMillo, Richard Lipton and Frederick Sayward described it in 1978; the idea goes back to a 1971 student paper by Lipton. Its problem: line coverage shows that code ran, not that tests would notice a wrong result. It rests on two hypotheses: programmers write nearly correct code, and tests that catch simple faults tend to catch complex ones too.</p>
+<h3>Why it came up</h3>
+<p>The Thoughtworks Technology Radar puts mutation testing in "Adopt". It says AI tools produce more code and tests, and coverage numbers are easily inflated by shallow tests. Mutation testing acts as "a guardrail" that checks whether generated tests catch logic changes.</p>
+<h3>Key ideas</h3>
+<ul><li>A mutant is a program with one tiny deliberate fault.</li><li>Killed mutant: some test failed. Survived mutant: a gap in the tests.</li><li>Some mutants behave identically to the original and can never be killed.</li><li>Coverage says code ran; mutation score says tests would notice a change.</li></ul>
+<p><strong>Source:</strong> <a href="https://www.cerias.purdue.edu/apps/reports_and_papers/view/919">DeMillo, Lipton &amp; Sayward (1978), Hints on Test Data Selection: Help for the Practicing Programmer</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.thoughtworks.com/radar/techniques/summary/mutation-testing">Thoughtworks Technology Radar: Mutation testing</a></p>
+<p><strong>Related:</strong> Code coverage, Property-based testing</p>
+<hr>
+<h2>Access control without confidentiality (atproto spaces)</h2>
+<p><em>Private-group data on an open protocol, gated by permission, not by encryption.</em></p>
+<h3>What it is</h3>
+<p>AT Protocol, behind Bluesky, used to publish everything publicly. A "space" is a small gated copy of that network: records sit on the author's own server, and only members approved by a space authority may read them. Example: a family photo group whose photos only members' apps can fetch.</p>
+<h3>Where it comes from</h3>
+<p>The AT Protocol team announced an alpha in August 2026 and a public beta on 1 December 2026. Public atproto copies data through relays to everyone. That cannot work for data meant for a chosen group.</p>
+<h3>Why it came up</h3>
+<p>Simon Willison's link post calls Spaces a platform to build on rather than an end-user feature. He notes that private data stays on the user's own server and members gain permission to read it from there.</p>
+<h3>Key ideas</h3>
+<ul><li>A space is a miniature, gated network inside atproto.</li><li>A space authority (a DID) decides who may join.</li><li>No relay: apps pull space data directly from each host.</li><li>The design gives access control, not confidentiality; the data is not encrypted.</li></ul>
+<p><strong>Source:</strong> <a href="https://atproto.com/blog/atproto-spaces-alpha">AT Protocol team (2026), The Atproto Spaces Alpha is Live</a>, docs</p>
+<p><strong>Surfaced in:</strong> <a href="https://simonwillison.net/2026/Dec/1/at-protocol-spaces/">Simon Willison, AT Protocol Spaces (link blog, 1 Dec 2026)</a></p>
+<p><strong>Related:</strong> Decentralized identifiers (DIDs), Personal data server</p>
+]]></content>
+  </entry>
   <entry>
     <title>Intellectual debt · Merkle Tree Certificates · Inadequate equilibrium</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-05.md</id>
