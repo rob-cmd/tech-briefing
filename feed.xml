@@ -4,8 +4,57 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-06T06:03:34Z</updated>
+  <updated>2026-12-07T06:03:52Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Platonic representation hypothesis · Metaethics · Linux without an MMU (uClinux)</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-07.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-07.md"/>
+    <updated>2026-12-07T06:03:52Z</updated>
+    <content type="html"><![CDATA[
+<h2>Platonic representation hypothesis</h2>
+<p><em>Different AI models, trained separately, seem to converge on one shared picture of reality.</em></p>
+<h3>What it is</h3>
+<p>The hypothesis says large neural networks, whatever their data or design, learn more and more alike inside. Example: a vision model and a language model, never shown each other's data, end up measuring "how similar are these two things" in nearly the same way. The shared picture is a statistical model of the world itself.</p>
+<h3>Where it comes from</h3>
+<p>Minyoung Huh, Brian Cheung, Tongzhou Wang and Phillip Isola proposed it in 2024. They collected scattered findings that models align as they grow, and asked why. The name nods to Plato's ideal reality behind the shadows we see.</p>
+<h3>Why it came up</h3>
+<p>A Stanford Hazy Research post reports that similar geometry is not the same as interchangeable. One rotation and one global scale, fitted in closed form, let one LLM use another's stored facts: a donor's rotated hidden state changed the recipient's answer about 41% of the time. The authors read this as functional evidence for the hypothesis.</p>
+<h3>Key ideas</h3>
+<ul><li>Bigger models, trained differently, tend to represent data in more similar ways.</li><li>The proposed cause: all of them are fitted to the same world, so they approach the same statistical structure.</li><li>Alignment can be measured by how models judge distances between datapoints.</li><li>The paper also lists limits and counterexamples; it is a hypothesis, not a law.</li></ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2405.07987">Huh, Cheung, Wang &amp; Isola (2024), The Platonic Representation Hypothesis</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato's Key: a rotation and a global scale let an LLM use another's representations (Hazy Research)</a></p>
+<p><strong>Related:</strong> Representation learning, Universal approximation</p>
+<hr>
+<h2>Metaethics</h2>
+<p><em>Not "what is right?" but "what are we even saying when we say it?"</em></p>
+<h3>What it is</h3>
+<p>Metaethics steps back from moral arguments to ask what they are about. Normative ethics asks whether lying is wrong. Metaethics asks what "Lying is wrong" means and whether it can be true or false at all. It has three strands: meaning (do moral claims state beliefs or express attitudes?), existence (are there moral facts?) and knowledge (how could we know them?).</p>
+<h3>Where it comes from</h3>
+<p>The questions are old, from Plato, Hume and Kant. As a field it took shape in the 20th century, notably with G.E. Moore's Open Question Argument. It separates the study of morality's foundations from the quarrel over particular rules.</p>
+<h3>Why it came up</h3>
+<p>A LessWrong post by Wei Dai says: do not roll your own metaethics. Like amateur cryptography, home-made foundations feel sound to their author and break under expert attack. But philosophy lacks clean attacks, since one person's modus ponens is another's modus tollens. So Dai argues from overconfidence and from the fact that experts disagree.</p>
+<h3>Key ideas</h3>
+<ul><li>Normative ethics picks sides on actions; metaethics studies the claims themselves.</li><li>Semantic question: what do moral statements mean?</li><li>Metaphysical question: do moral facts exist, and what are they?</li><li>Epistemic question: how could we justify moral beliefs?</li></ul>
+<p><strong>Source:</strong> <a href="https://plato.stanford.edu/entries/metaethics/">Stanford Encyclopedia of Philosophy, Metaethics</a>, reference</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.lesswrong.com/posts/KCSmZsQzwvBxYNNaT/please-don-t-roll-your-own-metaethics">Please, Don't Roll Your Own Metaethics (LessWrong, Wei Dai)</a></p>
+<p><strong>Related:</strong> Normative ethics, Moral realism</p>
+<hr>
+<h2>Linux without an MMU (uClinux)</h2>
+<p><em>Linux can run on chips with no virtual memory, at the price of several comforts.</em></p>
+<h3>What it is</h3>
+<p>An MMU is hardware that gives each program its own private address space. Some small chips lack it. Linux can still run there, but programs share one flat memory. Example: someone booted Linux on a 4 MB Macintosh Plus, whose 68000 processor has no MMU.</p>
+<h3>Where it comes from</h3>
+<p>The uClinux project began in the late 1990s to port Linux to MMU-less microcontrollers. It was later merged into the mainline kernel as a "nommu" configuration. It served cheap embedded devices that could not afford a full memory unit.</p>
+<h3>Why it came up</h3>
+<p>A Hacker News post showed Linux 7.3 booting on a stock Macintosh Plus. The project page names a no-MMU 68000 target with a uClinux toolchain, a small C library, flat-format executables and BusyBox for the userland.</p>
+<h3>Key ideas</h3>
+<ul><li>No fork(): new processes need clone() with shared memory.</li><li>Memory blocks must be contiguous in physical RAM, so big allocations can fail.</li><li>Shared file mappings and fixed-address mappings are not supported.</li><li>Executables use a flat format, since there is no address translation to set up.</li></ul>
+<p><strong>Source:</strong> <a href="https://docs.kernel.org/admin-guide/mm/nommu-mmap.html">Linux kernel docs, No-MMU memory mapping support</a>, docs</p>
+<p><strong>Surfaced in:</strong> <a href="https://github.com/ActionRetro/nugget-linux">Linux 7.3 on a stock 4 MB Macintosh Plus (nugget-linux, Hacker News)</a></p>
+<p><strong>Related:</strong> Virtual memory, BusyBox</p>
+]]></content>
+  </entry>
   <entry>
     <title>Functional decision theory · Mutation testing · Access control without confidentiality (atproto spaces)</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-06.md</id>
