@@ -4,8 +4,70 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-07T06:03:52Z</updated>
+  <updated>2026-12-08T06:03:08Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Normalization of deviance · Learning with errors · Learning to optimize</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-08.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-08.md"/>
+    <updated>2026-12-08T06:03:08Z</updated>
+    <content type="html"><![CDATA[
+<h2>Normalization of deviance</h2>
+<p><em>How a group slowly comes to treat a warning sign as normal.</em></p>
+<h3>What it is</h3>
+<p>It is a slow drift. A rule is bent once and nothing bad happens. So the bent version becomes the new normal, and the next bend starts from there. Example: a part keeps showing a small fault, flights keep landing safely, and the fault is filed as "acceptable risk".</p>
+<h3>Where it comes from</h3>
+<p>The sociologist Diane Vaughan coined it in her study of the 1986 Challenger shuttle disaster (book, 1996). She asked why NASA flew despite known O-ring damage. Her answer: no one broke the rules on purpose; the rules were reinterpreted step by step.</p>
+<h3>Why it came up</h3>
+<p>A blog post on GitHub moderation warns that shared blocklists can suffer "normalization of deviance". A list built to stop spam can drift into a catch-all for people maintainers merely dislike. The author's worry is that it then blocks newcomers.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>No single bad decision; many small, locally reasonable ones.</li>
+<li>Each "it worked out" becomes evidence that the risk is fine.</li>
+<li>Causes are social: schedule pressure, culture, dispersed knowledge.</li>
+<li>Vaughan: "mistakes themselves are socially organized and systematically produced."</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.press.uchicago.edu/ucp/books/book/chicago/C/bo22781921.html">Vaughan (1996; enlarged ed. 2015), The Challenger Launch Decision</a>, book</p>
+<p><strong>Surfaced in:</strong> <a href="https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives">GitHub needs collective moderation primitives (yossarian.net)</a></p>
+<p><strong>Related:</strong> Drift into failure, Broken windows</p>
+<h2>Learning with errors (LWE)</h2>
+<p><em>A noisy linear-algebra puzzle that is hard even for quantum computers.</em></p>
+<h3>What it is</h3>
+<p>Take a secret list of numbers. You see many random combinations of it, each with a small random error added. Without errors it is easy school algebra. With errors, recovering the secret looks extremely hard. Example: you see 3s₁ + 5s₂ ≈ 17 (off by one or two) many times, and must find s₁ and s₂.</p>
+<h3>Where it comes from</h3>
+<p>Oded Regev introduced it in 2005. He showed that solving it would also solve hard worst-case lattice problems, and built a public-key cryptosystem on it. It became the base of much post-quantum cryptography, meant to resist quantum computers.</p>
+<h3>Why it came up</h3>
+<p>Simon Willison quoted a joint statement from OpenAI and Anthropic. Both firms found weaknesses in some cryptography protecting the internet. They say NIST's post-quantum standards are not affected, and back moving to them. The statement names lattice cryptography, which is where LWE lives.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>The error term turns easy algebra into a hard problem.</li>
+<li>Equivalent view: decoding a random linear code.</li>
+<li>Worst-case hardness links to lattice problems (via a quantum reduction).</li>
+<li>Keys are smaller than in earlier lattice schemes.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2401.03703">Regev (2005), On Lattices, Learning with Errors, Random Linear Codes, and Cryptography</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/">Joint statement from OpenAI and Anthropic (simonwillison.net)</a></p>
+<p><strong>Related:</strong> Lattice cryptography, Post-quantum cryptography</p>
+<h2>Learning to optimize (learned optimizers)</h2>
+<p><em>Let a neural network learn how to take the steps of an optimizer.</em></p>
+<h3>What it is</h3>
+<p>Training usually uses a hand-designed rule such as gradient descent. Here the update rule itself is a small network, trained on the kind of problems it will meet. Example: a network that proposes each step when minimizing an energy, and gets better than a fixed rule on that problem family.</p>
+<h3>Where it comes from</h3>
+<p>Andrychowicz and colleagues at DeepMind showed it in 2016 with LSTMs. Their point: machine learning replaced hand-made features with learned ones, yet optimizers stayed hand-made. They learned optimizers that beat standard ones on tasks like their training tasks.</p>
+<h3>Why it came up</h3>
+<p>The NeDO project is a learned iterative solver for cloth simulation. It keeps the physics: the training loss is the same energy that implicit Euler minimizes. The network only learns the steps. About 110K parameters, and it matches Newton's per-iteration convergence while running faster.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>The optimizer is a learned model, not a fixed formula.</li>
+<li>Good when you solve many similar problems repeatedly.</li>
+<li>Can generalize to new tasks of similar structure.</li>
+<li>Safeguards can be mixed between learned steps, as NeDO does for contact.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/1606.04474">Andrychowicz et al. (2016), Learning to learn by gradient descent by gradient descent</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://zhoujingyu.com/nedo/">Neural Deformable Optimizer (NeDO), Zhou et al.</a></p>
+<p><strong>Related:</strong> Meta-learning, Newton's method</p>
+]]></content>
+  </entry>
   <entry>
     <title>Platonic representation hypothesis · Metaethics · Linux without an MMU (uClinux)</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-07.md</id>
