@@ -4,8 +4,72 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-08T06:03:08Z</updated>
+  <updated>2026-12-09T06:03:26Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Higher-order evidence · Cuckoo hashing · Integer quantization of neural networks</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-09.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-09.md"/>
+    <updated>2026-12-09T06:03:26Z</updated>
+    <content type="html"><![CDATA[
+<h2>Higher-order evidence</h2>
+<p><em>Evidence about how reliable your own thinking is, not about the world.</em></p>
+<h3>What it is</h3>
+<p>Most evidence is about the world: a gauge reading, a map. Higher-order evidence is about <em>you</em>: are you thinking clearly right now? Example: a pilot works out that she has enough fuel, then learns she is at an altitude where hypoxia silently impairs reasoning, and that pilots there get such sums right only half the time. The puzzle is whether that news should shake her belief about the fuel, though the gauges still say the same.</p>
+<h3>Where it comes from</h3>
+<p>Philosophers such as Feldman (2005), Elga (2007) and Christensen (2010) worked it out in the debate on peer disagreement. The problem: classic accounts of evidence only counted facts about the world, but a rational person also has to weigh the chance that she reasoned badly.</p>
+<h3>Why it came up</h3>
+<p>The Stanford Encyclopedia entry on the epistemology of AI asks when we may trust the output of a neural network. It says justification can rest on evidence of the process's reliability, such as its record on held-out test data. That is evidence about the reasoner, not about the answer, which is the higher-order kind. (The article does not use the term itself.)</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Evidence can bear on your reasoning, not only on the topic.</li>
+<li>Conciliatory view: lower your confidence when you learn you may be impaired.</li>
+<li>Steadfast view: keep it; critics call that dogmatic.</li>
+<li>Level-splitting: stay confident while doubting your belief is rational, which risks epistemic akrasia.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://plato.stanford.edu/entries/higher-order-evidence/">Stanford Encyclopedia of Philosophy, Higher-Order Evidence</a>, reference</p>
+<p><strong>Surfaced in:</strong> <a href="https://plato.stanford.edu/entries/epistemology-ai/">SEP, Epistemology of Artificial Intelligence (Beisbart)</a></p>
+<p><strong>Related:</strong> Peer disagreement, Epistemic akrasia</p>
+<hr/>
+<h2>Cuckoo hashing</h2>
+<p><em>A hash table where every key has exactly two possible homes.</em></p>
+<h3>What it is</h3>
+<p>Each key may live in one of two slots, given by two hash functions. A lookup checks at most those two places, so it is always fast. Example: to insert a key whose both slots are taken, you kick one occupant out and it moves to its own other slot, like a cuckoo chick pushing eggs from the nest.</p>
+<h3>Where it comes from</h3>
+<p>Rasmus Pagh and Flemming Rodler published it in 2001 (ESA). Earlier schemes with guaranteed constant lookup time were complicated. Cuckoo hashing reached the same worst-case bound with a much simpler design, and won the ESA test-of-time award in 2020.</p>
+<h3>Why it came up</h3>
+<p>A developer built a web server holding a billion idle TCP connections on a laptop. To make each connection cost about 13 bytes, all records sit in one big cuckoo hash table. Two candidate buckets per record keep lookups cheap and let the table run quite full.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Two hash functions give two candidate slots per key.</li>
+<li>Lookups never probe more than two places.</li>
+<li>Insertion evicts and relocates; a too-long chain triggers a rebuild with new hash functions.</li>
+<li>Space is compact, but the table must stay below a fill limit.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://users-cs.au.dk/gerth/alcom-ft/TR/ALCOMFT-TR-01-124.html">Pagh and Rodler (2001), Cuckoo Hashing</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://kyle.cascade.family/posts/solving-the-1-billion-concurrent-connections-c1b-problem-on-my-laptop/">Solving the 1B Concurrent Connections (C1B) Problem on My Laptop</a></p>
+<p><strong>Related:</strong> Perfect hashing, Bloom filter</p>
+<hr/>
+<h2>Integer quantization of neural networks</h2>
+<p><em>Store and compute a model's numbers with few bits instead of 32.</em></p>
+<h3>What it is</h3>
+<p>A trained network is mostly a huge list of decimal numbers. Quantization maps them to small integers plus a scale factor. Example: a 933 MB speech model shrinks to about 290 MB at 4 bits, small enough to run in a phone browser.</p>
+<h3>Where it comes from</h3>
+<p>Jacob and colleagues at Google described a scheme in 2017 for running inference with integer arithmetic only. Phones and embedded chips are faster and cheaper with integers. Their training procedure keeps accuracy after rounding. Later work such as GPTQ (2022) pushed large language models down to 3 or 4 bits.</p>
+<h3>Why it came up</h3>
+<p>Simon Willison's post on Earshot, an on-device speech-to-text tool, notes the original model was too large for a browser. Porting it to ONNX and quantizing to 4 bits cut its size to about 290 MB. That made real-time transcription possible in Mobile Safari.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Real numbers become small integers with a shared scale.</li>
+<li>Less memory and faster integer maths, at some cost in accuracy.</li>
+<li>Training can simulate the rounding so the model learns to cope.</li>
+<li>Fewer bits per weight means a smaller download.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/1712.05877">Jacob et al. (2017), Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://simonwillison.net/2026/Dec/8/earshot/">Earshot: speech to text that stays on your device (Willison)</a></p>
+<p><strong>Related:</strong> Knowledge distillation, GPTQ</p>
+]]></content>
+  </entry>
   <entry>
     <title>Normalization of deviance · Learning with errors · Learning to optimize</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-08.md</id>
