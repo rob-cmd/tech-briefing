@@ -4,8 +4,72 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-09T06:03:26Z</updated>
+  <updated>2026-12-10T06:03:23Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Diátaxis · Curse of knowledge · zswap</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-10.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-10.md"/>
+    <updated>2026-12-10T06:03:23Z</updated>
+    <content type="html"><![CDATA[
+<h2>Diátaxis</h2>
+<p><em>A scheme that sorts documentation into four kinds, each with its own job.</em></p>
+<h3>What it is</h3>
+<p>Diátaxis says there are only four kinds of documentation: tutorials, how-to guides, reference and explanation. Each serves a different need, so mixing them in one page makes all of them worse. Example: a cooking book that opens a recipe with a history of the tomato and a table of oven temperatures.</p>
+<h3>Where it comes from</h3>
+<p>Daniele Procida developed it while working at Divio, a cloud platform company, and later published it as Diátaxis under a free licence. The problem: documentation grows into a heap where learners, busy practitioners and curious readers all get the wrong page.</p>
+<h3>Why it came up</h3>
+<p>An Ask HN thread asked for resources on writing clear technical prose. Among the books and essays, commenters named Diátaxis as a framework for organising technical documentation. The thread's wider advice was to know the reader and what they need.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Two questions decide the type: action or cognition? acquisition or application?</li>
+<li>Tutorial = learning by doing; how-to = finishing a task for someone already competent.</li>
+<li>Reference = facts to consult while working; explanation = understanding to read away from the keyboard.</li>
+<li>The user is sometimes "at study" and sometimes "at work".</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://diataxis.fr/compass/">Procida, Diátaxis documentation framework (the compass)</a>, docs</p>
+<p><strong>Surfaced in:</strong> <a href="https://news.ycombinator.com/item?id=50820868">Ask HN: What are the best resources/examples for writing well?</a></p>
+<p><strong>Related:</strong> Pyramid principle, Information architecture</p>
+<hr/>
+<h2>Curse of knowledge</h2>
+<p><em>Once you know something, you can't easily imagine not knowing it.</em></p>
+<h3>What it is</h3>
+<p>Better-informed people cannot ignore what they know when they guess what others think. Example: an expert explains a topic and skips a step because it feels obvious, though the listener has never heard of it. The result is explanations that seem clear to the writer and baffle the reader.</p>
+<h3>Where it comes from</h3>
+<p>Economists Colin Camerer, George Loewenstein and Martin Weber named it in 1989 (the term was suggested by Robin Hogarth). Economic models of unequal information assumed the informed party can reproduce the uninformed party's judgment. Their market experiments showed they often cannot, even when it costs them money.</p>
+<h3>Why it came up</h3>
+<p>The same Ask HN thread on writing well is full of advice to know your reader and decide what the two or three things are that they must take away. The thread does not use the term. It is the obstacle that advice has to overcome.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Knowledge cannot be switched off when you predict someone else's view.</li>
+<li>More information can hurt the better-informed party.</li>
+<li>Feedback alone barely helped in the experiments.</li>
+<li>Market competition cut the effect by about half, but did not remove it.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.cmu.edu/dietrich/sds/docs/loewenstein/CurseknowledgeEconSet.pdf">Camerer, Loewenstein and Weber (1989), The Curse of Knowledge in Economic Settings</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://news.ycombinator.com/item?id=50820868">Ask HN: What are the best resources/examples for writing well?</a></p>
+<p><strong>Related:</strong> Hindsight bias, Theory of mind</p>
+<hr/>
+<h2>zswap</h2>
+<p><em>A Linux feature that compresses memory pages in RAM instead of writing them to disk.</em></p>
+<h3>What it is</h3>
+<p>When a computer runs short of memory, the system moves idle pages out to a swap device. zswap first compresses each page and keeps it in a RAM pool. Example: a laptop with little RAM stays responsive because many swapped pages never touch the disk.</p>
+<h3>Where it comes from</h3>
+<p>It is a Linux kernel feature that trades some CPU time for less swap input and output. The documentation names three gains: softer slowdowns on small desktops, less swap traffic for overcommitted virtual machines, and longer life for SSDs.</p>
+<h3>Why it came up</h3>
+<p>A blog post on surviving the current RAM price spike compares ways to stretch memory on Linux: disk swap, zram (a compressed swap device in RAM) and zswap. It recommends zswap with a disk swap partition for most desktops, because it keeps latency predictable. It warns against running zswap and zram together.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Compressed pages sit in a pool that grows on demand.</li>
+<li>When the pool is full, the least recently used pages are written to the swap device.</li>
+<li>Pages filled with one repeated value (like zeros) are stored as just that value.</li>
+<li>The compressor can be changed at runtime; old pages keep their old compressor.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://docs.kernel.org/admin-guide/mm/zswap.html">Linux kernel documentation, zswap</a>, docs</p>
+<p><strong>Surfaced in:</strong> <a href="https://blog.bosscher.ch/posts/linux_memory_hierarchy/">Surviving the RAMpocalypse: swap, zram and zswap on Linux</a></p>
+<p><strong>Related:</strong> zram, Page cache</p>
+]]></content>
+  </entry>
   <entry>
     <title>Higher-order evidence · Cuckoo hashing · Integer quantization of neural networks</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-09.md</id>
