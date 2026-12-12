@@ -4,8 +4,72 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-11T06:03:31Z</updated>
+  <updated>2026-12-12T06:02:47Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Dafny · Evolution strategies · Tit for tat</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-12.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-12.md"/>
+    <updated>2026-12-12T06:02:47Z</updated>
+    <content type="html"><![CDATA[
+<h2>Dafny (verification-aware programming)</h2>
+<p><em>A language where you write the contract and a solver proves the code obeys it.</em></p>
+<h3>What it is</h3>
+<p>In Dafny, every method carries a contract: what must hold before (<code>requires</code>) and what is guaranteed after (<code>ensures</code>). A solver checks the code against the contract at compile time. Example: a binary search with a loop invariant is accepted, but if you write <code>(lo + hi) / 2</code> on bounded integers, Dafny flags the possible overflow.</p>
+<h3>Where it comes from</h3>
+<p>Rustan Leino built it at Microsoft Research and described it in 2010. Proving programs correct used to need long manual proofs. Dafny hands the search for the proof to an automatic SMT solver (Z3), so the programmer mostly writes specifications and loop invariants.</p>
+<h3>Why it came up</h3>
+<p>A blog post argues that when AI agents write code, Dafny is the tool to check the code "does what it says on the tin". The author says models do better in Dafny than in Lean because the solver finds the proof. He also warns that an agent can cheat by weakening the spec or using <code>assume</code>.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>A specification is a checked contract, not a comment.</li>
+<li>Loop invariants and termination measures tell the solver why a loop is right.</li>
+<li>The solver does the proof search; failure messages point to the exact clause.</li>
+<li>Weak point: SMT proofs can be brittle, and a wrong or weak spec still "verifies".</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.microsoft.com/en-us/research/publication/dafny-automatic-program-verifier-functional-correctness/">Leino (2010), Dafny: An Automatic Program Verifier for Functional Correctness</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://gavinray97.github.io/blog/lean-is-cool-but-have-you-heard-of-dafny">Lean is cool, but have you heard of Dafny? (HN thread)</a></p>
+<p><strong>Related:</strong> SMT solvers, design by contract</p>
+<hr/>
+<h2>Evolution strategies</h2>
+<p><em>Train a model by trying random variations and keeping what scores better, without gradients.</em></p>
+<h3>What it is</h3>
+<p>Take a model's weights, add many small random perturbations, and score each variant. Then move the weights toward the variants that scored well. Example: to teach a simulated humanoid to walk, you never compute a gradient. You only need the final score of each run.</p>
+<h3>Where it comes from</h3>
+<p>Rechenberg and Schwefel developed evolution strategies in Germany in the 1960s. In 2017 Salimans and colleagues at OpenAI showed it can rival reinforcement learning on Atari and robot tasks. Its main trick: workers share only random seeds and scores, so it scales over a thousand machines.</p>
+<h3>Why it came up</h3>
+<p>A 2026 ICML paper applies evolution strategies to full fine-tuning of billion-parameter language models. It reports they beat standard reinforcement learning on several measures, including long delayed rewards, stability and less reward hacking. It calls this a "backpropagation-free post-training paradigm".</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Black-box: only scores are needed, not gradients.</li>
+<li>Averaging many random perturbations estimates the direction of improvement.</li>
+<li>Shared random seeds make huge parallel runs cheap to coordinate.</li>
+<li>Insensitive to delayed rewards, because it scores whole episodes.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/1703.03864">Salimans et al. (2017), Evolution Strategies as a Scalable Alternative to Reinforcement Learning</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://arxiv.org/abs/2509.24372">Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning (HN thread)</a></p>
+<p><strong>Related:</strong> Reinforcement learning, black-box optimization</p>
+<hr/>
+<h2>Tit for tat</h2>
+<p><em>Cooperate first, then copy the other side's last move.</em></p>
+<h3>What it is</h3>
+<p>In a repeated game, you cooperate on round one. After that you do whatever the other player did last time. Example: in a prisoner's dilemma played 200 times, it rewards cooperation, punishes betrayal at once, and then forgives as soon as the other side cooperates again.</p>
+<h3>Where it comes from</h3>
+<p>Anatol Rapoport submitted the strategy to Robert Axelrod's computer tournaments around 1980. It was the simplest entry and won both rounds against far more elaborate programs. Axelrod and the biologist William Hamilton used it in 1981 to explain how cooperation can start and survive among selfish agents.</p>
+<h3>Why it came up</h3>
+<p>A Farnam Street article describes tit for tat as the most effective strategy in repeated games. It stresses that a version with occasional forgiveness does better, because it breaks cycles of mutual retaliation. It ends with the maxim "go positive and go first".</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Be nice: never defect first.</li>
+<li>Be provocable: answer defection immediately.</li>
+<li>Be forgiving: return to cooperation once the other side does.</li>
+<li>Needs a long shadow of the future: in a one-shot game, defecting wins.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/7466396/">Axelrod and Hamilton (1981), The Evolution of Cooperation</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://fs.blog/tit-for-tat/">Tit For Tat (Farnam Street)</a></p>
+<p><strong>Related:</strong> Iterated prisoner's dilemma, reciprocal altruism</p>
+]]></content>
+  </entry>
   <entry>
     <title>CHERI capabilities · Conditional training · Self-fulfilling prophecy</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-11.md</id>
