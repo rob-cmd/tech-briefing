@@ -4,8 +4,72 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-12T06:02:47Z</updated>
+  <updated>2026-12-13T06:03:58Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>ZINC abstract machine · Proper scoring rules · Algebraic effects and handlers</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-13.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-13.md"/>
+    <updated>2026-12-13T06:03:58Z</updated>
+    <content type="html"><![CDATA[
+<h2>ZINC abstract machine</h2>
+<p><em>A small virtual machine for ML that makes partial application cheap; OCaml's bytecode descends from it.</em></p>
+<h3>What it is</h3>
+<p>ZINC is a design for running ML-family programs as bytecode on a simple virtual machine. Take <code>let g x y = x + 3*y</code>. Writing <code>g 4</code> gives a new function waiting for <code>y</code>, and ZINC is built so that this style of call stays cheap. A bytecode interpreter is slower than native code, so the design tries to win time back through a smarter execution model.</p>
+<h3>Where it comes from</h3>
+<p>Xavier Leroy wrote it up in a 1990 INRIA report, as an economical, portable ML implementation that others could use to test language extensions. It later became the base of Caml Light, and OCaml's <code>ocamlrun</code> still runs a descendant of its instruction set.</p>
+<h3>Why it came up</h3>
+<p>A December 2026 blog post builds a CPU on an FPGA whose machine code is OCaml bytecode. It reuses the ZINC-style registers (accumulator, environment, stack), and it notes the bytecode does not depend on word size, so it fits 32-bit block RAM. It also implements OCaml 5 effect handlers in hardware, each handled computation on its own fiber stack.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Functions with several arguments are the hard case: tuples allocate, and naive currying builds throwaway closures.</li>
+<li>Leroy argues curried functions are more powerful, because partial application lets you fix the first argument and reuse the result.</li>
+<li>Bytecode is chosen for simplicity and portability, not top speed.</li>
+<li>The system also stresses separate compilation and small standalone programs.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://xavierleroy.org/publi/ZINC.pdf">Leroy (1990), The ZINC experiment: an economical implementation of the ML language</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.tunbury.org/2026/12/02/zinc-fpga/">Zinc: An OCaml Bytecode CPU on FPGA (HN)</a></p>
+<p><strong>Related:</strong> Abstract machines, currying</p>
+<hr/>
+<h2>Proper scoring rules (Brier score)</h2>
+<p><em>A way to grade probability forecasts so that honesty is the best strategy.</em></p>
+<h3>What it is</h3>
+<p>A forecaster says "70% chance of rain". A scoring rule turns that statement and what actually happened into a penalty. The Brier score is the squared gap: it rains, you said 0.7, penalty (1 − 0.7)² = 0.09; it stays dry, penalty 0.7² = 0.49. A rule is "proper" if you do best, on average, by stating the probability you truly believe.</p>
+<h3>Where it comes from</h3>
+<p>Glenn Brier proposed the quadratic score in 1950 for weather forecasts. The word "proper" came later, from Winkler and Murphy (1968). Gneiting and Raftery's 2007 review gave the general theory and showed that proper rules correspond to convex functions.</p>
+<h3>Why it came up</h3>
+<p>An essay on how diplomats see the world says the best analysts aim for a well-calibrated picture of events, updated in small steps. The essay does not mention scoring. Scoring rules are the standard way to test whether such calibration is real.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Judge the stated probabilities, not just the single outcome.</li>
+<li>Proper: expected penalty is lowest when you report your true belief.</li>
+<li>Strictly proper: that best report is unique, so hedging or bluffing always costs.</li>
+<li>Brier, logarithmic and spherical scores are different proper rules with different tastes for confident errors.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf">Gneiting &amp; Raftery (2007), Strictly Proper Scoring Rules, Prediction, and Estimation</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://asteriskmag.com/issues/15/how-diplomats-see-the-world">How Diplomats See the World (HN)</a></p>
+<p><strong>Related:</strong> Calibration, logarithmic score</p>
+<hr/>
+<h2>Algebraic effects and handlers</h2>
+<p><em>Treat side effects as operations a program requests, and let a handler decide what they mean.</em></p>
+<h3>What it is</h3>
+<p>A computation does not throw an exception or pick a value itself. It performs an operation, such as <code>choose(true, false)</code>, and a surrounding handler decides what happens next. One handler may try both branches and collect the results. Another may take only the first. The same code gets different meanings.</p>
+<h3>Where it comes from</h3>
+<p>Plotkin and Power proposed describing effects such as state, exceptions and nondeterminism by operations plus equations. Exception handling did not fit that picture. Plotkin and Pretnar closed the gap, first in a 2009 conference paper and then in a 2013 journal paper, by generalising handlers to all algebraic effects.</p>
+<h3>Why it came up</h3>
+<p>The same FPGA post implements OCaml 5's effect handlers. It says each handled computation runs on its own stack, a fiber, and the core switches stacks on the <code>PERFORM</code> and <code>RESUME</code> instructions.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>An effect is an operation with a set of possible continuations.</li>
+<li>A handler gives the operations a meaning and decides how to continue.</li>
+<li>Exceptions, state, timeouts, rollback and stream redirection become cases of one construct.</li>
+<li>Exception handling itself needed an algebraic account, which handlers supplied.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/1312.1399">Plotkin &amp; Pretnar (2013), Handling Algebraic Effects</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.tunbury.org/2026/12/02/zinc-fpga/">Zinc: An OCaml Bytecode CPU on FPGA (HN)</a></p>
+<p><strong>Related:</strong> Monads, delimited continuations</p>
+]]></content>
+  </entry>
   <entry>
     <title>Dafny · Evolution strategies · Tit for tat</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-12.md</id>
