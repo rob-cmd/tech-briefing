@@ -4,8 +4,72 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-13T06:03:58Z</updated>
+  <updated>2026-12-14T06:03:44Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Log-structured merge-tree (LSM-tree) · Exit, voice and loyalty · Image-based rendering (QuickTime VR)</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-14.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-14.md"/>
+    <updated>2026-12-14T06:03:44Z</updated>
+    <content type="html"><![CDATA[
+<h2>Log-structured merge-tree (LSM-tree)</h2>
+<p><em>A database index that batches writes in memory and merges them to disk in sorted runs.</em></p>
+<h3>What it is</h3>
+<p>An LSM-tree is a way to index data that is written much more often than it is read. New entries go into a small sorted structure in memory. When it fills up, it is merged into a larger sorted structure on disk, like merging two sorted lists. Think of a history table that logs every bank transaction: millions of inserts, few lookups.</p>
+<h3>Where it comes from</h3>
+<p>Patrick O'Neil, Edward Cheng, Dieter Gawlick and Elizabeth O'Neil described it in 1996. The problem: a B-tree index on a fast-growing table can roughly double the disk I/O of each transaction, because each insert touches a random page. Batching changes into sequential merges avoids most of that.</p>
+<h3>Why it came up</h3>
+<p>A Hacker News post pointed to SlateDB, an embedded database written in Rust. Its README says it is "built as a log-structured merge-tree" and writes sorted files to object storage such as S3. Object storage charges per request and is slow, so batching writes is exactly what the design needs. The README names the cost: higher latency than local disk.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Defer and batch: collect many small writes, then pay for one big sequential write.</li>
+<li>Data lives in components of growing size; a rolling merge pushes entries from small to large.</li>
+<li>Reads must check several components, so finds can get slower. The paper says it suits cases where inserts outnumber finds.</li>
+<li>The paper weighs memory against disk cost with the "five minute rule".</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.cs.umb.edu/~poneil/lsmtree.pdf">O'Neil, Cheng, Gawlick, O'Neil (1996), The Log-Structured Merge-Tree (LSM-Tree)</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://github.com/slatedb/slatedb">SlateDB README, via Hacker News</a></p>
+<p><strong>Related:</strong> B-tree, Write amplification</p>
+<hr/>
+<h2>Exit, voice and loyalty</h2>
+<p><em>When something declines, people either leave or speak up; easy leaving can silence them.</em></p>
+<h3>What it is</h3>
+<p>Hirschman names two ways to react when a firm, club or state gets worse. Exit: you leave, such as switching brands. Voice: you complain or push for change. Example: a restaurant's food gets worse, and most regulars just stop coming. The owner sees falling sales, but never learns why.</p>
+<h3>Where it comes from</h3>
+<p>Albert O. Hirschman, an economist, published the book in 1970. Economists then treated exit as the only mechanism that mattered. Hirschman added voice, which he calls "political action par excellence", and loyalty, which makes people stay and fight instead of leave.</p>
+<h3>Why it came up</h3>
+<p>A post on Rust's governance argues the toolchain should be easier to fork, and that frustrated users are now building rival implementations. It never names Hirschman. But a credible threat to leave, and the question of whether anyone is still speaking up inside, is the shape of his idea.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Exit is impersonal and indirect: the firm only sees statistics.</li>
+<li>Voice is messy, from faint grumbling to violent protest, and direct.</li>
+<li>Voice is a residual: those who do not leave are the ones who might speak up.</li>
+<li>Easy exit can starve voice, so the people best placed to fix a problem leave first.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.hup.harvard.edu/books/9780674276604">Hirschman (1970), Exit, Voice, and Loyalty</a>, book</p>
+<p><strong>Surfaced in:</strong> <a href="https://jyn.dev/rust-needs-to-decentralize/">jyn, Rust Needs to Decentralize</a></p>
+<p><strong>Related:</strong> Lock-in, Collective action</p>
+<hr/>
+<h2>Image-based rendering (QuickTime VR)</h2>
+<p><em>Build a virtual world from real photographs instead of 3D models.</em></p>
+<h3>What it is</h3>
+<p>Instead of modeling a room as polygons, you photograph it all the way around and stitch the photos into a cylinder. The computer then warps the part you are looking at into a flat view. Turning your head is just choosing another slice. Walking means hopping to the next panorama.</p>
+<h3>Where it comes from</h3>
+<p>Shenchang Eric Chen at Apple published QuickTime VR in 1995. Classic virtual reality needed hand-built 3D models and special rendering hardware. His approach ran on ordinary personal computers, because it only warps images.</p>
+<h3>Why it came up</h3>
+<p>A Hacker News post told how the VTV system showed photographic VR at 30 frames per second on a 90 MHz Pentium in 1994. Its author says: "we were using the real world as the texture." It used fast fixed-point dewarping, and notes QuickTime VR chose cylinders because they are simpler to dewarp.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Rendering cost depends on screen size, not on scene complexity.</li>
+<li>A 360-degree cylindrical panorama stores every view direction from one point.</li>
+<li>Panoramas can be rendered, shot with a special camera, or stitched from ordinary photos.</li>
+<li>The same system supports object movies (one object seen from many angles) and hot spots.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.cs.princeton.edu/courses/archive/spr01/cs598b/papers/chen95.pdf">Chen (1995), QuickTime VR: An Image-Based Approach to Virtual Environment Navigation</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://colo.to/vtv.html">Photographic VR at 30 FPS on a 90 MHz Pentium in 1994</a></p>
+<p><strong>Related:</strong> Texture mapping, Photogrammetry</p>
+]]></content>
+  </entry>
   <entry>
     <title>ZINC abstract machine · Proper scoring rules · Algebraic effects and handlers</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-13.md</id>
