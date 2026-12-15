@@ -4,8 +4,63 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-14T06:03:44Z</updated>
+  <updated>2026-12-15T06:03:37Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Timing attack (side channel) · Essential and accidental complexity · Cynefin framework</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-15.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-15.md"/>
+    <updated>2026-12-15T06:03:37Z</updated>
+    <content type="html"><![CDATA[
+<h2>Timing attack (side channel)</h2>
+<p><em>Secrets leak through how long a computation takes, not what it outputs.</em></p>
+<h3>What it is</h3>
+<p>A timing attack measures how long a secret-dependent operation takes. If code skips work for some inputs, the clock reveals which path it took. Example: a modular exponentiation multiplies only when a key bit is 1, so slower runs hint at 1-bits; an attacker who times many requests recovers the key bit by bit.</p>
+<h3>Where it comes from</h3>
+<p>Paul Kocher published it in 1996 at CRYPTO. Cryptographers had analysed algorithms as maths on inputs and outputs. Kocher showed that real implementations also emit timing, and that this can break RSA and Diffie-Hellman keys.</p>
+<h3>Why it came up</h3>
+<p>The keytremor project reads typed text on a MacBook from its motion sensors. Each key shakes the chassis a little differently, and a small neural network learns those signatures. The README calls the principle "Every keystroke shakes the laptop". It is a side channel in the same family: a physical by-product, not the data itself.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Any measurable by-product (time, power, sound, vibration) can carry secrets.</li><li>Kocher's attack learns one key bit at a time, using bits already known.</li><li>Defences: constant-time code, or blinding, which randomises the inputs.</li><li>Even blinded code can still leak averages, such as the key's Hamming weight.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://paulkocher.com/doc/TimingAttacks.pdf">Kocher (1996), Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://github.com/ds-kimi/keytremor">keytremor README, via Hacker News</a></p>
+<p><strong>Related:</strong> Constant-time programming, Power analysis</p>
+<hr/>
+<h2>Essential and accidental complexity</h2>
+<p><em>Software&#x27;s hard part is the design itself; tools only remove the incidental part.</em></p>
+<h3>What it is</h3>
+<p>Brooks splits software work into two kinds. Essential difficulty is the tangle of concepts the program must express. Accidental difficulty is the cost of writing that down in a language, on a machine. Example: the tax rules a program encodes are essential; fighting a clumsy build system is accidental.</p>
+<h3>Where it comes from</h3>
+<p>Fred Brooks, who had managed IBM's OS/360 project, wrote "No Silver Bullet" in 1986. He asked why no tool had ever made software ten times easier. His answer: past gains, like high-level languages and time-sharing, removed accidents. Unless accidents are over 9/10 of the effort, removing them all cannot give a tenfold gain.</p>
+<h3>Why it came up</h3>
+<p>Oxide's internal review guide (RFD 801) makes this the central lens: separate essential from accidental complexity, then remove the accidental kind. It also warns of a "complexity event horizon", where a system becomes too tangled to rescue.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Essence: complexity, conformity, changeability and invisibility.</li><li>No two parts of a program are alike, so scaling up adds different elements, not copies.</li><li>Past breakthroughs attacked accidents, so each left less room for the next.</li><li>Abstracting away the complexity can abstract away the essence.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://worrydream.com/refs/Brooks_1986_-_No_Silver_Bullet.pdf">Brooks (1986), No Silver Bullet: Essence and Accident in Software Engineering</a>, essay</p>
+<p><strong>Surfaced in:</strong> <a href="https://rfd.shared.oxide.computer/rfd/0801">Oxide RFD 801, Technical Review at Oxide</a></p>
+<p><strong>Related:</strong> Conceptual integrity, Accidentally quadratic</p>
+<hr/>
+<h2>Cynefin framework</h2>
+<p><em>A map that sorts problems by how cause and effect relate, and matches a response.</em></p>
+<h3>What it is</h3>
+<p>Cynefin has five domains. In clear problems, cause and effect are obvious: apply best practice. In complicated ones, experts can work it out. In complex ones, cause and effect show only in hindsight, so you run small safe-to-fail experiments. In chaotic ones you act first to stabilise. The centre, confusion, means you do not know which domain you are in.</p>
+<h3>Where it comes from</h3>
+<p>Dave Snowden began it in 1999 at IBM Global Services to manage intellectual capital. Cynthia Kurtz and Snowden described it in 2003. "Cynefin" is Welsh for roughly "habitat". It tackled the habit of treating every situation as orderly and predictable.</p>
+<h3>Why it came up</h3>
+<p>A March 2026 post argues that building software with GenAI coding agents is a complex-domain problem. Prompts and outcomes do not link predictably, so there is no single best practice. It recommends probe, sense, respond: run safe experiments, see what happens, amplify what works. Ordinary tools like languages and databases it places in clear or complicated.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>The same method fails in the wrong domain: best practice does not help in complex problems.</li><li>Complex: probe, sense, respond. Complicated: sense, analyse, respond.</li><li>Domains are not fixed; situations drift between them, and chaos can be a cliff.</li><li>Confusion, the centre, is resolved by splitting the situation into parts.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://doi.org/10.1147/sj.423.0462">Kurtz and Snowden (2003), The new dynamics of strategy: Sense-making in a complex and complicated world</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://microservices.io/post/architecture/2026/03/01/using-genai-based-coding-agents-cynefin-complex-domain.html">microservices.io, Why GenAI-based coding agents are a complex domain in Cynefin</a></p>
+<p><strong>Related:</strong> Complex adaptive systems, Safe-to-fail experiments</p>
+]]></content>
+  </entry>
   <entry>
     <title>Log-structured merge-tree (LSM-tree) · Exit, voice and loyalty · Image-based rendering (QuickTime VR)</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-14.md</id>
