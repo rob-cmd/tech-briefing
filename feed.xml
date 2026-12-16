@@ -4,8 +4,72 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-15T06:03:37Z</updated>
+  <updated>2026-12-16T06:02:58Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Arithmetic coding · Fibonacci buddy system · Market for lemons (adverse selection)</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-16.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-16.md"/>
+    <updated>2026-12-16T06:02:58Z</updated>
+    <content type="html"><![CDATA[
+<h2>Arithmetic coding</h2>
+<p><em>Compression that turns a whole message into one number inside a shrinking interval.</em></p>
+<h3>What it is</h3>
+<p>A model predicts how likely each next symbol is. The coder starts with the interval [0, 1) and narrows it for every symbol: likely symbols shrink it a little, unlikely ones a lot. Example: with the model in the paper, the message "eaii!" ends in the range [0.23354, 0.2336), and any number in it, such as 0.23355, identifies the message.</p>
+<h3>Where it comes from</h3>
+<p>The basic idea goes back to Peter Elias in the early 1960s. Rissanen and Pasco made it practical in 1976, and Witten, Neal and Cleary wrote the accessible 1987 implementation. It fixed a limit of Huffman coding: each symbol must cost a whole number of bits, which wastes space when a symbol is very predictable.</p>
+<h3>Why it came up</h3>
+<p>Voyage AI's post describes a lossless text compressor that uses a pruned small language model as the predictor. The model's next-token probabilities feed an arithmetic coder, so text the model finds predictable costs few bits. The post reports it as about 26 times faster than earlier LLM-based compression, and better than paq8px on agent logs.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>The model (prediction) and the coder (bits) are separate parts; any model can be plugged in.</li>
+<li>Cost per symbol is about -log2 of its probability, so good prediction means small output.</li>
+<li>It reaches the entropy bound that Huffman coding can only approach.</li>
+<li>Better predictors compress better, which is why a language model works as a compressor.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.csd.uoc.gr/~hy474/bibliography/Witten.pdf">Witten, Neal, Cleary (1987), Arithmetic Coding for Data Compression</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/">Way faster lossless compression with LLMs (Voyage AI)</a></p>
+<p><strong>Related:</strong> Shannon entropy, Huffman coding</p>
+<hr/>
+<h2>Fibonacci buddy system</h2>
+<p><em>A memory allocator whose block sizes follow the Fibonacci numbers, not powers of two.</em></p>
+<h3>What it is</h3>
+<p>A buddy allocator hands out memory by splitting blocks. In the classic version a block of size 2^n splits into two halves. In the Fibonacci version a block of size f(n) splits into f(n-1) and f(n-2). Example: a block of 13 units splits into 8 and 5, and an 8 splits into 5 and 3.</p>
+<h3>Where it comes from</h3>
+<p>Daniel Hirschberg introduced it in 1973 at Princeton, following a suggestion by Donald Knuth. Programs request blocks of many sizes, and each request is rounded up to the next available block size. Powers of two are far apart; Fibonacci sizes grow by only about 1.6 times per step, so less rounded-up memory is wasted.</p>
+<h3>Why it came up</h3>
+<p>The fibmalloc project is a new general-purpose memory allocator. Its README says it uses size-class runs for small objects and a Fibonacci buddy allocator for page-sized grants. It splits a block into two smaller Fibonacci blocks and merges them again when both siblings are free.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Block sizes obey L(i) = L(i-1) + L(i-2), so any block splits into exactly two valid blocks.</li>
+<li>Finer size steps mean less internal fragmentation (wasted space inside a block).</li>
+<li>Hirschberg notes a family of such systems; the classic buddy system is its simplest member.</li>
+<li>Freed siblings merge back into their parent, so big blocks reappear.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://ics.uci.edu/~dhirschb/pubs/p615-hirschberg.pdf">Hirschberg (1973), A Class of Dynamic Memory Allocation Algorithms</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://github.com/rfgplk/fibmalloc">fibmalloc README (Hacker News)</a></p>
+<p><strong>Related:</strong> Buddy system, Internal fragmentation</p>
+<hr/>
+<h2>Market for lemons (adverse selection)</h2>
+<p><em>When buyers can't judge quality, bad goods push good ones out of the market.</em></p>
+<h3>What it is</h3>
+<p>Sellers know more about a product than buyers do. Buyers then pay only an average price, which is too low for good items, so their owners withdraw them. Example: a used car. The owner knows whether it is a "lemon", and the buyer cannot tell, so good used cars sell at a discount or not at all.</p>
+<h3>Where it comes from</h3>
+<p>George Akerlof published it in 1970 in the Quarterly Journal of Economics. He wanted to explain why markets with uncertain quality behave oddly, such as the price drop of a new car once it leaves the showroom. He later shared the 2001 Nobel prize in economics for work on asymmetric information.</p>
+<h3>Why it came up</h3>
+<p>An essay on AI pricing says the subscription price is public, but the amount of work it buys is not. Providers can change usage limits quietly, and customers cannot compare. The essay does not name Akerlof, but the gap between what the seller knows and what the buyer sees is the same structure.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Information asymmetry: one side knows the quality, the other only the average.</li>
+<li>Good and bad goods must sell at the same price, so sellers of good ones leave.</li>
+<li>The paper says the result is "a reduction in the average quality of goods and also in the size of the market".</li>
+<li>Institutions such as brand names and guarantees can arise to counter it.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.sfu.ca/~allen/Ackerlof.pdf">Akerlof (1970), The Market for "Lemons": Quality Uncertainty and the Market Mechanism</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/">AI was cheap until we couldn't work without it</a></p>
+<p><strong>Related:</strong> Information asymmetry, Market signaling (earlier issue)</p>
+]]></content>
+  </entry>
   <entry>
     <title>Timing attack (side channel) · Essential and accidental complexity · Cynefin framework</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-15.md</id>
