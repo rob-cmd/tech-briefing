@@ -4,8 +4,57 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-17T06:04:01Z</updated>
+  <updated>2026-12-18T06:03:05Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Multikey quicksort · Vintage language models · Desirable difficulties</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-18.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-18.md"/>
+    <updated>2026-12-18T06:03:05Z</updated>
+    <content type="html"><![CDATA[
+<h2>Multikey quicksort</h2>
+<p><em>Sort strings by looking at one character at a time, splitting three ways.</em></p>
+<h3>What it is</h3>
+<p>Plain quicksort compares whole strings. If many strings share a long start, every comparison re-reads that shared start. Multikey quicksort looks at one character: it splits the strings into smaller, equal and greater than a pivot character. Only the "equal" group moves on to the next character. For "soda, sofa, sun" and pivot "s", all three go to the equal group; the second character then separates them.</p>
+<h3>Where it comes from</h3>
+<p>Jon Bentley and Robert Sedgewick presented it at the 1996 SODA conference (published 1997). They noted that the ideas date back to the 1960s but were overlooked in practice. It blends quicksort with radix sort, so that string keys get the benefit of both.</p>
+<h3>Why it came up</h3>
+<p>A GitHub repository shows that GCC, Clang and Rust standard-library sorts take hours on crafted files of ordinary-looking strings, while GNU sort shrugs them off. The repository gives timings only and does not explain the cause or name a fix. Multikey quicksort is one classic design that avoids re-reading shared prefixes; the link to this repository is my reading, not its claim.</p>
+<h3>Key ideas</h3>
+<ul><li>Quicksort&#x27;s comparison cost is hidden: for strings it grows with the shared prefix.</li><li>Three-way partitioning (less, equal, greater) keeps equal items from being sorted again.</li><li>Like radix sort, advance to the next character only for the equal group.</li><li>The same idea gives the ternary search tree, a symbol table that rivals hashing.</li></ul>
+<p><strong>Source:</strong> <a href="https://www.cs.tufts.edu/~nr/cs257/archive/bob-sedgewick/fast-strings.pdf">Bentley &amp; Sedgewick (1997), Fast Algorithms for Sorting and Searching Strings</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://github.com/tczajka/slow-sort">GitHub: GCC, Clang and Rust string sorting is quadratically slow</a></p>
+<p><strong>Related:</strong> Radix sort, Ternary search tree</p>
+<hr/>
+<h2>Vintage language models</h2>
+<p><em>Language models trained only on text from before a cutoff date, to know nothing later.</em></p>
+<h3>What it is</h3>
+<p>Most language models know about recent events. A vintage model is trained only on text up to a fixed year. Ask a 1913 model about the president and it answers from 1913. Its use is that you can ask it about the future, since the future is not in its training data, and compare its guess to what really happened.</p>
+<h3>Where it comes from</h3>
+<p>Several groups built such models for finance and linguistics from 2024, for example Time Machine GPT, which wanted strict separation between past and future data. Researchers needed models that cannot "look ahead", which ordinary models do. A 2026 paper (EMNLP) trained a 7-billion-parameter model on text from before 1913.</p>
+<h3>Why it came up</h3>
+<p>HN discussed Relic-Y2K, a 20-billion-parameter open model whose knowledge stops at the end of 1999. Its makers say it follows earlier vintage work, and that testing forecasts about the 21st century becomes possible because the model has not seen the outcomes. They also describe how they fought temporal leakage: wrongly dated documents, or old documents containing later text.</p>
+<h3>Key ideas</h3>
+<ul><li>The training cutoff is strict: dates are checked per document, not just per source.</li><li>Temporal leakage is the main danger; even careful filters let later facts slip in.</li><li>Because the model&#x27;s future is our past, its predictions can be graded.</li><li>Some projects allow modern synthetic data later in training; stricter ones do not.</li></ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2606.02991">Luo et al. (2026), A Language Model from 1913: Pretraining on Historical Text</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.gr.inc/releases/relic">General Reasoning: Relic-Y2K, a model with a knowledge cutoff of 31 December 1999</a></p>
+<p><strong>Related:</strong> Lookahead bias, Training cutoff</p>
+<hr/>
+<h2>Desirable difficulties</h2>
+<p><em>Learning conditions that feel harder and slower but make memory last longer.</em></p>
+<h3>What it is</h3>
+<p>Some ways of studying feel easy and work badly. Rereading a chapter feels like understanding, but only builds familiarity. Quizzing yourself feels harder and works better. In one study, students who practised maths problems mixed together solved 63 percent of new problems a week later; those who practised one type at a time solved 20 percent.</p>
+<h3>Where it comes from</h3>
+<p>Robert Bjork coined the term in 1994. He and Elizabeth Bjork, at UCLA, studied why students who worked hard still did badly on exams. Their answer was that current performance is a poor sign of lasting learning: fast progress often fades.</p>
+<h3>Why it came up</h3>
+<p>Simon Willison answered an Ask HN question about how to stop getting dumber. He advised learning lower layers of your field, using AI as a deliberate aid, and trying things far from your expertise, such as tap dancing. His comment does not mention desirable difficulties. The link is mine: the advice is deliberate struggle.</p>
+<h3>Key ideas</h3>
+<ul><li>Spacing, interleaving, self-testing and varied practice are the main ones.</li><li>Fluency misleads: what feels easy is often not being stored well.</li><li>Learning is lasting change; performance during practice is only a noisy hint.</li><li>A difficulty is only desirable if you have the background to meet it.</li></ul>
+<p><strong>Source:</strong> <a href="https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf">Bjork &amp; Bjork (2011), Making Things Hard on Yourself, But in a Good Way</a>, essay</p>
+<p><strong>Surfaced in:</strong> <a href="https://simonwillison.net/2026/Dec/15/hn-50906511/">Simon Willison: comment on Ask HN, How do I stop getting dumber</a></p>
+<p><strong>Related:</strong> Spacing effect, Testing effect</p>
+]]></content>
+  </entry>
   <entry>
     <title>Wicked problems · Full-duplex spoken dialogue models · splice() and zero-copy I/O</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-17.md</id>
