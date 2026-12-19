@@ -4,8 +4,57 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-18T06:03:05Z</updated>
+  <updated>2026-12-19T06:03:39Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Separation logic · Reflective equilibrium · Leaderboard illusion</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-19.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-19.md"/>
+    <updated>2026-12-19T06:03:39Z</updated>
+    <content type="html"><![CDATA[
+<h2>Separation logic</h2>
+<p><em>A way to prove pointer programs correct by splitting memory into non-overlapping pieces.</em></p>
+<h3>What it is</h3>
+<p>Programs that change linked lists or trees are hard to prove correct, because two pointers may secretly point to the same cell. Separation logic adds one operator, written P * Q, meaning &quot;P holds for one part of memory and Q for a different, disjoint part&quot;. If you know a function only touches list A, and list B sits in separate memory, you can prove the function leaves B alone without re-reading its code.</p>
+<h3>Where it comes from</h3>
+<p>John Reynolds described it in lectures in 1999. Peter O&#x27;Hearn and Samin Ishtiaq developed the logic with him, and O&#x27;Hearn added the frame rule. It solved a thirty-year-old problem: proofs about shared mutable data grew explosively, since every possible overlap had to be ruled out by hand.</p>
+<h3>Why it came up</h3>
+<p>Anthropic&#x27;s Rattle repository describes a Rust-like language meant to be verified down to the bytes of the executable. Its README lists separation logic work (Iris, RustBelt) among the foundations its proofs build on. The README does not explain separation logic itself; the explanation here comes from Reynolds.</p>
+<h3>Key ideas</h3>
+<ul><li>Separating conjunction P * Q: two facts about disjoint parts of memory.</li><li>Frame rule: a proof about a small part of memory still holds when untouched memory is added around it.</li><li>Local reasoning: you reason about a function&#x27;s footprint only, not the whole heap.</li><li>The idea later grew to cover other resources, such as permissions and concurrency.</li></ul>
+<p><strong>Source:</strong> <a href="https://www.cs.cmu.edu/~jcr/seplogic.pdf">Reynolds (2002), Separation Logic: A Logic for Shared Mutable Data Structures</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://github.com/anthropics/rattle">GitHub: anthropics/rattle (README)</a></p>
+<p><strong>Related:</strong> Hoare logic, Rust&#x27;s ownership and borrowing</p>
+<hr/>
+<h2>Reflective equilibrium</h2>
+<p><em>Justify beliefs by adjusting principles and case judgments against each other until they fit.</em></p>
+<h3>What it is</h3>
+<p>It is a method for reaching a justified view, mostly in ethics. You hold a principle, such as &quot;maximise total welfare&quot;, and some case judgments, such as &quot;pushing a man off a bridge is wrong&quot;. When they clash, you revise the principle, the judgment, or both, until everything fits together. Nothing is fixed forever; the process stops when you have coherence.</p>
+<h3>Where it comes from</h3>
+<p>Nelson Goodman proposed an early form for justifying rules of inductive logic. John Rawls introduced the method in A Theory of Justice (1971) to defend principles of justice, and Norman Daniels later developed the &quot;wide&quot; version. It answered a worry: how to justify principles without starting from unquestionable premises.</p>
+<h3>Why it came up</h3>
+<p>A LessWrong post by Kirgis and Hua (Oct 2026) has language models edit the documents that govern them. The authors connect this to wide reflective equilibrium, as a story of how moral progress can be justified. They also note limits of the analogy and contrast it with the narrow version.</p>
+<h3>Key ideas</h3>
+<ul><li>Mutual adjustment: principles and judgments both can change.</li><li>Narrow version only smooths principles against initial judgments; wide version also weighs arguments and background theories.</li><li>Criticisms: coherence may not mean truth, and different people can end in different equilibria.</li><li>Defenders say it still rules out positions, such as moral skepticism.</li></ul>
+<p><strong>Source:</strong> <a href="https://plato.stanford.edu/entries/reflective-equilibrium/">Stanford Encyclopedia of Philosophy, Reflective Equilibrium</a>, reference</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.lesswrong.com/posts/c9woewdY9ddsPqf3J">LessWrong: The Continual Constitutional Convention</a></p>
+<p><strong>Related:</strong> Coherentism, Rawls&#x27;s original position</p>
+<hr/>
+<h2>Leaderboard illusion</h2>
+<p><em>Public AI rankings can be skewed by private testing and selective score reporting.</em></p>
+<h3>What it is</h3>
+<p>A leaderboard looks like a neutral scoreboard. But if a lab can test many private versions of a model and publish only the best score, the ranking measures the lab&#x27;s selection effort, not just model quality. Example: the paper found 27 private variants tested by one provider before one release.</p>
+<h3>Where it comes from</h3>
+<p>Sara Hooker, Shivalika Singh and colleagues published &quot;The Leaderboard Illusion&quot; in April 2025. They audited Chatbot Arena, a popular human-vote leaderboard for chatbots. The problem: rankings steered labs&#x27; spending and public perception, while the rules let some labs gain more.</p>
+<h3>Why it came up</h3>
+<p>Hamel Husain&#x27;s essay argues that AI benchmark scores often mislead and should not alone decide model choice. It links the paper as an example of hill-climbing on a benchmark. The essay recommends reading agent traces and building your own task evals.</p>
+<h3>Key ideas</h3>
+<ul><li>Private testing plus retracting poor scores biases published results.</li><li>Data access was uneven: two big providers got about 20% of Arena data each, by the authors&#x27; estimate.</li><li>Extra Arena data can raise Arena performance (up to 112% relative, conservative estimate) without general gains.</li><li>The authors recommend transparent rules on disclosure and sampling.</li></ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2504.20879">Singh et al. (2025), The Leaderboard Illusion</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://hamel.dev/blog/posts/benchmarks/">Hamel Husain: Lies, damned lies, and AI benchmarks</a></p>
+<p><strong>Related:</strong> Goodhart&#x27;s law, Selection bias</p>
+]]></content>
+  </entry>
   <entry>
     <title>Multikey quicksort · Vintage language models · Desirable difficulties</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-18.md</id>
