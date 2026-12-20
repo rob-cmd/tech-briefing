@@ -4,8 +4,72 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-19T06:03:39Z</updated>
+  <updated>2026-12-20T06:03:49Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>BSP tree · Epistemology of testimony · Provenance (W3C PROV)</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-20.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-20.md"/>
+    <updated>2026-12-20T06:03:49Z</updated>
+    <content type="html"><![CDATA[
+<h2>BSP tree</h2>
+<p><em>A tree that splits space with planes, so polygons can be drawn back to front.</em></p>
+<h3>What it is</h3>
+<p>A binary space partitioning (BSP) tree cuts a 3-D scene with a plane, then cuts each half again, and so on. Each cut puts some polygons in front of the plane and some behind. Take a room with a pillar: the pillar&#x27;s faces split the room into &quot;in front&quot; and &quot;behind&quot; groups. To draw from any viewpoint, you visit the far side of each plane first and the near side last, and nearer polygons simply paint over farther ones.</p>
+<h3>Where it comes from</h3>
+<p>Henry Fuchs, Zvi Kedem and Bruce Naylor presented it at SIGGRAPH in 1980. They wanted fast hidden-surface removal for flight simulators, where the scene is fixed and only the viewer moves. The slow part, building the tree, is done once in advance.</p>
+<h3>Why it came up</h3>
+<p>A post on writing fast 3D software rendering in an interpreted language uses BSP trees for front-to-back ordering and to skip whole parts of the level that are outside the view. The author credits Carmack&#x27;s use of them in Doom and Quake. He pairs the tree with a span buffer and drops Quake&#x27;s slow offline visibility precomputation.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Preprocess the static scene once; reuse the tree for every viewpoint.</li>
+<li>An in-order walk of the tree gives a correct drawing order, decided by which side of each plane the viewer stands on.</li>
+<li>Polygons crossing a splitting plane are cut in two, so the order is never ambiguous.</li>
+<li>If only the viewer moves, the hidden-surface problem is fully solved.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://doi.org/10.1145/800250.807481">Fuchs, Kedem, Naylor (1980), On visible surface generation by a priori tree structures</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://pointersgonewild.com/2026-12-15-fast-software-rendered-3d-graphics-in-an-interpreted-language/">Fast Software Rendered 3D Graphics in an Interpreted Language</a></p>
+<p><strong>Related:</strong> Painter&#x27;s algorithm, span buffer (S-buffer)</p>
+<hr/>
+<h2>Epistemology of testimony</h2>
+<p><em>The question of how we can come to know things merely because someone told us.</em></p>
+<h3>What it is</h3>
+<p>Most of what you know, you were told: your birthday, that Australia exists, what a doctor said. Epistemology of testimony asks what makes such beliefs justified. If a friend says the taco truck is open, must you first check she is reliable, or may you simply believe her unless something looks wrong?</p>
+<h3>Where it comes from</h3>
+<p>The debate runs back to David Hume, who wanted positive reasons before trusting a speaker (reductionism). Thomas Reid answered that trust is a basic, default source of justification, like perception (anti-reductionism). Modern philosophers extended it to chains: does knowledge pass intact from speaker to hearer, or can testimony create it?</p>
+<h3>Why it came up</h3>
+<p>Maciej Cegłowski argues that AI ends writing as a &quot;proof of effort&quot; and as a proof of reality. He predicts that trust will move toward personal vouching, &quot;a hadith-like chain of custody&quot;. That is testimony again, passed along a line of people.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Reductionism: you need independent reasons to trust a speaker.</li>
+<li>Anti-reductionism: trust is the default, and only a defeater cancels it.</li>
+<li>Chains of speakers raise a regress: vouching for one source needs another source.</li>
+<li>Open question: can testimony only transmit knowledge, or also generate it?</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://plato.stanford.edu/entries/testimony-episprob/">Stanford Encyclopedia of Philosophy, The Epistemological Problems of Testimony</a>, reference</p>
+<p><strong>Surfaced in:</strong> <a href="https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm">Notes from atop the A.I. summit</a></p>
+<p><strong>Related:</strong> Epistemic injustice, Hume on miracles</p>
+<hr/>
+<h2>Provenance (W3C PROV)</h2>
+<p><em>A shared model for recording where a piece of data came from and who touched it.</em></p>
+<h3>What it is</h3>
+<p>Provenance is the history of a thing: who made it, by what steps, from what inputs. The W3C PROV family describes this with a common vocabulary. A chart, for example, is an entity, produced by an activity (a script run) that used another entity (a dataset), attributed to an agent (the analyst). Any two systems that speak PROV can exchange such histories.</p>
+<h3>Where it comes from</h3>
+<p>The W3C Provenance Working Group published the PROV documents as a Note in April 2013. Paul Groth and Luc Moreau edited the overview. Data moved between many systems with no agreed way to record its origin, so trust in it was hard to judge.</p>
+<h3>Why it came up</h3>
+<p>A 2026 arXiv paper borrows the hadith scholars&#x27; method of grading each narrator in a chain. It applies it to claims passed through chains of AI agents. Its abstract says existing provenance work records what happened, but nothing attaches graded reliability to each link of a claim&#x27;s chain.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Three core things: entities, activities, agents.</li>
+<li>Provenance records what happened; it does not judge how reliable it was.</li>
+<li>A shared model lets different tools exchange histories.</li>
+<li>Gaps and weak links in the history are what a reader needs to see.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.w3.org/TR/prov-overview/">Groth, Moreau (eds.) (2013), PROV-Overview, W3C Working Group Note</a>, standard</p>
+<p><strong>Surfaced in:</strong> <a href="https://arxiv.org/abs/2607.24117">Grading the Narrators: An Isnad-Rijal Framework for Claim-Level Provenance in Multi-Agent Knowledge Systems</a></p>
+<p><strong>Related:</strong> Data lineage, Chain of custody</p>
+]]></content>
+  </entry>
   <entry>
     <title>Separation logic · Reflective equilibrium · Leaderboard illusion</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-19.md</id>
