@@ -4,8 +4,70 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-20T06:03:49Z</updated>
+  <updated>2026-12-21T06:03:19Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>de Bruijn criterion · Chunking · Gated DeltaNet</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-21.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-21.md"/>
+    <updated>2026-12-21T06:03:19Z</updated>
+    <content type="html"><![CDATA[
+<h2>de Bruijn criterion</h2>
+<p><em>Trust a proof assistant by keeping its checking core tiny and independently checkable.</em></p>
+<h3>What it is</h3>
+<p>A proof assistant is software that checks mathematical proofs. The de Bruijn criterion says it should store the full low-level proof, so a small, separate program can check it again. Example: a clever tactic finds a proof, but only the small kernel decides if it counts. A bug in the tactic cannot sneak in a false theorem.</p>
+<h3>Where it comes from</h3>
+<p>Named after the Dutch mathematician N. G. de Bruijn, who built the Automath proof checker in the late 1960s. Henk Barendregt and Freek Wiedijk gave the standard wording in 2005: a system qualifies if it allows &quot;independent checking by a small program&quot;. The problem: a big proof tool has big bugs, and a bug can mean a false proof.</p>
+<h3>Why it came up</h3>
+<p>A post on Rocq4All, a verified proof checker for Lean and Rocq, starts from this idea: only the kernel needs to be trusted. Its authors point out that existing verified kernels lacked a clear specification, so they write the typing rules first and prove the checker sound and complete against them.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Trust is concentrated in one small kernel, not spread over the whole tool.</li>
+<li>Fancy search (tactics) is untrusted: it only proposes, the kernel disposes.</li>
+<li>Storing full proofs is the price; they can fill memory.</li>
+<li>Paulson separates it from the LCF style, which gets the same safety by a protected type instead of stored proofs.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://lawrencecpaulson.github.io/2022/01/05/LCF.html">Paulson (2022), The de Bruijn criterion vs the LCF architecture</a>, essay</p>
+<p><strong>Surfaced in:</strong> <a href="https://galilei.com/research/who-specs-the-provers/">Who specs the provers? (Rocq4All)</a></p>
+<p><strong>Related:</strong> Trusted computing base, LCF architecture</p>
+<hr/><h2>Chunking</h2>
+<p><em>Memory holds a few familiar units, so experts pack more meaning into each unit.</em></p>
+<h3>What it is</h3>
+<p>A chunk is a familiar unit that memory treats as one item. Try remembering 1 0 0 1 1 0 1 1 1 0. Grouped into pairs and renamed 0 to 3, it becomes a short digit string. Same information, fewer items to hold.</p>
+<h3>Where it comes from</h3>
+<p>George Miller described it in 1956, in a paper on the limits of short-term memory. He saw that people recall about seven items, whatever the item is. Recoding into larger units was how people beat the limit.</p>
+<h3>Why it came up</h3>
+<p>An essay argues that we still need to memorise facts, even with chatbots at hand. It draws experts as having new facts attach to many existing ideas, while novices hold isolated islands. Chunking is the mechanism usually named behind that picture; the essay itself does not use the word.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>The limit is on count of units, not on amount of information.</li>
+<li>Recoding groups raw items into named, familiar units.</li>
+<li>Experts hold more per chunk, so they seem to have bigger memory.</li>
+<li>Chunks are built from stored knowledge, which is why lookup cannot replace it.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://psychclassics.yorku.ca/Miller/">Miller (1956), The Magical Number Seven, Plus or Minus Two</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.dcaulfield.com/memorisation-chatgpt">We Still Need to Memorise</a></p>
+<p><strong>Related:</strong> Working memory, Cognitive load theory</p>
+<hr/><h2>Gated DeltaNet</h2>
+<p><em>A fixed-size memory for language models that both erases broadly and edits precisely.</em></p>
+<h3>What it is</h3>
+<p>Ordinary transformers keep every past token. Linear-attention models keep one fixed-size memory matrix instead. Gated DeltaNet updates it with two moves: a gate that fades old content, and a delta rule that fixes only what the memory got wrong for the current input.</p>
+<h3>Where it comes from</h3>
+<p>Songlin Yang, Jan Kautz and Ali Hatamizadeh published it in 2024. The delta rule is an old learning rule; gating came from models like Mamba2. Linear models struggled with retrieval and long context, and combining the two helped.</p>
+<h3>Why it came up</h3>
+<p>Sebastian Raschka&#x27;s notes on the Mistral 5 architecture list Gated DeltaNet, used in Qwen3-Next, and Mistral&#x27;s variant that applies the delta update three times per token. Most blocks are linear, with a few full softmax-attention blocks mixed in.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Memory is a fixed-size matrix, so cost does not grow with context.</li>
+<li>Gating is the broad eraser: it decays old content fast.</li>
+<li>The delta rule is the fine editor: it corrects only the difference.</li>
+<li>Hybrids with a few full-attention blocks do better still.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2412.06464">Yang, Kautz, Hatamizadeh (2024), Gated Delta Networks: Improving Mamba2 with Delta Rule</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html">Mistral 5 Architecture Notes</a></p>
+<p><strong>Related:</strong> Linear attention, Mamba</p>
+]]></content>
+  </entry>
   <entry>
     <title>BSP tree · Epistemology of testimony · Provenance (W3C PROV)</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-20.md</id>
