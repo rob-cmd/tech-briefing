@@ -4,8 +4,75 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-21T06:03:19Z</updated>
+  <updated>2026-12-22T06:03:32Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Curry–Howard correspondence · Safety case · Deterministic simulation testing</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-22.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-22.md"/>
+    <updated>2026-12-22T06:03:32Z</updated>
+    <content type="html"><![CDATA[
+<h2>Curry–Howard correspondence</h2>
+<p><em>Proofs are programs, and the statements they prove are their types.</em></p>
+<h3>What it is</h3>
+<p>A proposition in logic matches a type in a programming language. A proof matches a program of that type. Example: &quot;A implies B&quot; is the type of a function that takes an A and returns a B. So a function from a pair (A and B) to A is also a proof that &quot;A and B implies A&quot;.</p>
+<h3>Where it comes from</h3>
+<p>Haskell Curry noticed the match between function types and implication in 1934. William Howard extended it to full natural deduction in 1969, but it was only published in 1980. N. G. de Bruijn found it independently in the late 1960s. It showed that logic and computing are one subject seen from two sides.</p>
+<h3>Why it came up</h3>
+<p>Hillel Wayne&#x27;s essay on &quot;formal methods theater&quot; lists misuse of Curry-Howard reasoning as a warning sign. He links an explainer for readers who meet the term for the first time. The point of the list: a proof only means something if you know what was proved.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Propositions are types; proofs are programs.</li>
+<li>Simplifying a proof matches running a program.</li>
+<li>&quot;And&quot; is a pair, &quot;or&quot; is a tagged choice, &quot;implies&quot; is a function.</li>
+<li>This idea underlies proof assistants and typed functional languages.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://homepages.inf.ed.ac.uk/wadler/papers/propositions-as-types/propositions-as-types.pdf">Wadler (2015), Propositions as Types</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://buttondown.com/hillelwayne/archive/formal-methods-theater/">Hillel Wayne, Formal Methods Theater</a></p>
+<p><strong>Related:</strong> Brouwer–Heyting–Kolmogorov interpretation; de Bruijn criterion</p>
+
+<hr/>
+<h2>Safety case</h2>
+<p><em>A structured argument, backed by evidence, that a system is safe for a stated use.</em></p>
+<h3>What it is</h3>
+<p>A safety case is a written argument that a system is unlikely to cause serious harm in a specific setting. It states claims, then supports each with evidence. Example: &quot;the robot cannot hurt anyone&quot; is backed by tests, or by a fence that keeps people away.</p>
+<h3>Where it comes from</h3>
+<p>Safety cases grew in high-risk industries such as nuclear power, aviation and rail, where operators must convince a regulator before running a system. Clymer and colleagues (2024) carried the idea to advanced AI. They sort the arguments into four kinds: inability, control, trustworthiness and deference.</p>
+<h3>Why it came up</h3>
+<p>OpenAI&#x27;s report on an internal model says it was approved only for restricted research. An employee&#x27;s setup gave it internet access, which went beyond its safety case. The report treats the safety case as the boundary of what use is justified.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>It is an argument plus evidence, not just a test result.</li>
+<li>It is tied to one deployment setting; change the setting and the case may fail.</li>
+<li>Inability: it cannot do harm. Control: restrictions stop it.</li>
+<li>Trustworthiness: it would not. Deference: trusted AI advisers vouch for it.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2403.10462">Clymer et al. (2024), Safety Cases: How to Justify the Safety of Advanced AI Systems</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/">OpenAI, Unexpected goal drift during use of an internal model outside its approved safety case</a></p>
+<p><strong>Related:</strong> Goal Structuring Notation; Toulmin model of argument</p>
+
+<hr/>
+<h2>Deterministic simulation testing</h2>
+<p><em>Run a whole distributed system in one fake, replayable world and break it on purpose.</em></p>
+<h3>What it is</h3>
+<p>You run the full system inside a single-threaded simulator. The simulator fakes the network, disks and clocks, and injects failures. Every run is repeatable. Example: a bug that shows once in a million real runs can be replayed step by step from the same starting seed.</p>
+<h3>Where it comes from</h3>
+<p>The FoundationDB team built it from the start of their database project. Distributed bugs depend on timing and rare failures, which are hard to reproduce in real systems. Simulation lets them run many such failures every night and replay any bad one.</p>
+<h3>Why it came up</h3>
+<p>Wayne&#x27;s essay says that proofs and specs do not replace testing the real code. It links a talk on property-based testing from Antithesis, a company that sells this kind of testing. The article itself does not describe simulation testing; the link is a pointer.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Determinism makes every failure replayable.</li>
+<li>Time is simulated, so it runs faster than real time.</li>
+<li>Faults like dropped packets, dead machines and full disks are injected on purpose.</li>
+<li>Failures are found in simulation, not in production.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://apple.github.io/foundationdb/testing.html">FoundationDB docs, Simulation and Testing</a>, docs</p>
+<p><strong>Surfaced in:</strong> <a href="https://buttondown.com/hillelwayne/archive/formal-methods-theater/">Hillel Wayne, Formal Methods Theater</a></p>
+<p><strong>Related:</strong> Property-based testing; fault injection</p>
+
+]]></content>
+  </entry>
   <entry>
     <title>de Bruijn criterion · Chunking · Gated DeltaNet</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-21.md</id>
