@@ -4,8 +4,70 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-22T06:03:32Z</updated>
+  <updated>2026-12-23T06:10:00Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Exponential time hypothesis (ETH) · The bitter lesson · Circle of competence</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-23.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-23.md"/>
+    <updated>2026-12-23T06:10:00Z</updated>
+    <content type="html"><![CDATA[
+<h2>Exponential time hypothesis (ETH)</h2>
+<p><em>The belief that solving 3-SAT puzzles needs exponential time, and a base for hundreds of results.</em></p>
+<h3>What it is</h3>
+<p>3-SAT asks: given many rules about on/off switches, each rule mentioning three switches, is there a setting that satisfies all rules? ETH says no algorithm can do this in subexponential time. With 100 switches, brute force tries up to 2^100 settings, and ETH says you can&#x27;t escape that kind of growth.</p>
+<h3>Where it comes from</h3>
+<p>Russell Impagliazzo and Ramamohan Paturi stated it in 1999 (published 2001). They wanted a precise assumption stronger than P≠NP, so researchers could prove how fast problems can possibly be, not just whether they are hard. Hundreds of conditional results since then read: &quot;if ETH holds, this problem needs about this much time.&quot;</p>
+<h3>Why it came up</h3>
+<p>Quanta reports that OpenAI and Anthropic each presented a subexponential 3-SAT algorithm, which would refute ETH. One approach turns 3-SAT into computing a matrix permanent and uses polynomial interpolation. The article says many dependent hardness results are now in question, though P vs. NP stays open. I read only the Quanta report, not the new papers.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>ETH is a bet that brute force is essentially unbeatable for 3-SAT.</li>
+<li>It is stronger than P≠NP: it fixes the shape of the growth, not just that it is fast or slow.</li>
+<li>The Sparsification Lemma lets the assumption carry over to all k-SAT problems.</li>
+<li>Tight lower bounds for many other problems are built on it, so a crack spreads.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://cseweb.ucsd.edu/~paturi/myPapers/pubs/ImpagliazzoPaturi_2001_jcss.pdf">Impagliazzo &amp; Paturi (2001), On the Complexity of k-SAT</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/">Quanta: Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling</a></p>
+<p><strong>Related:</strong> NP-completeness; Sparsification lemma</p>
+<h2>The bitter lesson</h2>
+<p><em>Over seventy years of AI, general methods that scale with computation beat hand-built human knowledge.</em></p>
+<h3>What it is</h3>
+<p>Researchers keep trying to build what they know about a domain into their programs. Chess is the example: experts wanted programs that played like people, but deep brute-force search beat Kasparov in 1997. Go followed the same pattern twenty years later, with search and self-play learning.</p>
+<h3>Where it comes from</h3>
+<p>Rich Sutton, a pioneer of reinforcement learning, wrote a short essay on 13 March 2019. He looked back at chess, Go, speech recognition and vision. His reading: knowledge-based methods help in the short term and feel satisfying, then plateau. Progress finally comes from scaling computation by search and learning.</p>
+<h3>Why it came up</h3>
+<p>An essay argues the lesson is back in 2026. It points to falling pretraining loss, and to simpler agent harnesses (a short prompt, one Bash tool) beating elaborate ones on frontier models. Its claim: scaffolding built around today&#x27;s model limits is a bet that those limits persist. The author also notes counterarguments, such as repeated, latency-sensitive tasks.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Moore&#x27;s law means computation gets cheaper faster than a research project lasts.</li>
+<li>Human-knowledge methods and scaling methods compete for the same researcher time.</li>
+<li>Building in &quot;how we think we think&quot; feels right but tends to cap progress.</li>
+<li>The lesson is &quot;bitter&quot; because the winning method is less satisfying to the researchers.</li>
+</ul>
+<p><strong>Source:</strong> <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">Sutton (2019), The Bitter Lesson</a>, essay</p>
+<p><strong>Surfaced in:</strong> <a href="https://plicara.ai/essays/bitter-lesson-still-upon-us/">The bitter lesson is still upon us (Adrian Tame, plicara.ai)</a></p>
+<p><strong>Related:</strong> Scaling laws; Harness (agent scaffolding)</p>
+<h2>Circle of competence</h2>
+<p><em>Know the edge of what you understand; the size of the circle matters less.</em></p>
+<h3>What it is</h3>
+<p>Everyone understands some things well and others only a little. The circle of competence is the set of things you can judge properly. A dentist can judge a dental practice&#x27;s quality and may be able to tell a good one from a bad one. The same dentist may have no basis for judging an oil company.</p>
+<h3>Where it comes from</h3>
+<p>Warren Buffett used it in his 1996 letter to Berkshire Hathaway shareholders, in the passage on how an individual investor should invest. His point was that you need not understand every business, only the ones you pick. Charlie Munger used the idea often in later talks.</p>
+<h3>Why it came up</h3>
+<p>A Farnam Street article on telling real experts from imitators lists &quot;imitators don&#x27;t recognize their limits&quot; as a tell. Experts know where their understanding ends and say so. It links to the circle of competence as the concept behind that tell.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>&quot;The size of that circle is not very important; knowing its boundaries, however, is vital.&quot;</li>
+<li>The error to fear is acting outside the circle while believing you are inside.</li>
+<li>Experts admit failures and gaps; imitators hide them.</li>
+<li>The circle can grow, but only by actual learning, not by confidence.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.berkshirehathaway.com/letters/1996.html">Buffett (1996), Chairman's Letter to Berkshire shareholders</a>, essay</p>
+<p><strong>Surfaced in:</strong> <a href="https://fs.blog/experts-vs-imitators/">Farnam Street: Experts vs. Imitators</a></p>
+<p><strong>Related:</strong> Dunning–Kruger effect; Chesterton&#x27;s fence</p>
+]]></content>
+  </entry>
   <entry>
     <title>Curry–Howard correspondence · Safety case · Deterministic simulation testing</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-22.md</id>
