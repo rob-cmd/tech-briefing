@@ -4,8 +4,70 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-23T06:10:00Z</updated>
+  <updated>2026-12-24T06:03:40Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Ironies of automation · Size-dependent types · Jevons paradox</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-24.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-24.md"/>
+    <updated>2026-12-24T06:03:40Z</updated>
+    <content type="html"><![CDATA[
+<h2>Ironies of automation</h2>
+<p><em>The more a system is automated, the more crucial and the harder the human's remaining job becomes.</em></p>
+<h3>What it is</h3>
+<p>Automation takes over the routine work and leaves people the rest: watching, and stepping in when it fails. Example: an autopilot flies for hours. When it hands back control in a crisis, the pilot has had little practice, yet must act at once.</p>
+<h3>Where it comes from</h3>
+<p>Lisanne Bainbridge, a psychologist who studied process operators, wrote a short paper in 1983. She asked why automating plants often made human problems bigger, not smaller. Her answer is a list of &quot;ironies&quot;, each a case where the design aim backfires.</p>
+<h3>Why it came up</h3>
+<p>An HN thread on the paper has readers saying it describes today&#x27;s AI agents. One commenter rereads it and finds it harrowing, since agents do much of their work and their own skills have faded. Another calls the related idea of a &quot;bumpy transfer of control&quot; important.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Designers automate what they can, so the operator gets an arbitrary leftover set of tasks.</li>
+<li>Skills fade without use, so the person who must take over is out of practice.</li>
+<li>Humans cannot stay alert watching something that rarely changes; Bainbridge cites vigilance studies of about half an hour.</li>
+<li>The best automation, rarely needing a human, needs the most investment in training that human.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://ckrybus.com/static/papers/Bainbridge_1983_Automatica.pdf">Bainbridge (1983), Ironies of Automation</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://news.ycombinator.com/item?id=51029408">HN: Ironies of Automation (1983)</a></p>
+<p><strong>Related:</strong> Vigilance decrement; Human-in-the-loop</p>
+<h2>Size-dependent types</h2>
+<p><em>Types that carry array sizes, so a compiler rejects shape mismatches before the program runs.</em></p>
+<h3>What it is</h3>
+<p>Normally a type says &quot;an array of numbers&quot;. A size-dependent type says &quot;an array of n numbers&quot;. Then zipping a 3-element array with a 5-element one is a compile-time error, not a crash at run time. Matrix multiplication needs the first matrix&#x27;s column count to equal the second&#x27;s row count, and the checker can enforce that.</p>
+<h3>Where it comes from</h3>
+<p>Troels Henriksen and Martin Elsman presented this for the language Futhark in 2021. Full dependent types can express sizes, but they are slow to use for array code and hard to learn. So they allowed only variables and constants as sizes in types, plus automatic handling of sizes unknown until run time, such as after filtering.</p>
+<h3>Why it came up</h3>
+<p>A Futhark blog post from 22 December 2026 describes a hole in the scheme. Integer multiplication wraps around, so a type could claim an array with about 2^126 elements, built from a one-element array. The fix is a rule that the total element count must fit in a 64-bit integer, enforced by cheap run-time checks. The author admits unease that a type system needs them.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Only array sizes may appear in types, which keeps the system simple.</li>
+<li>Sizes unknown until run time are called existential, and the compiler tracks them automatically.</li>
+<li>Arrays stay regular: every row has the same length.</li>
+<li>Types that compute with numbers inherit the quirks of those numbers, such as overflow.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.futhark-lang.org/publications/array21.pdf">Henriksen &amp; Elsman (2021), Towards Size-Dependent Types for Array Programming</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://futhark-lang.org/blog/2026-12-22-unflatten-and-overflow.html">Futhark: Unflattening a singleton array to one with (2^63-1)^2 elements</a></p>
+<p><strong>Related:</strong> Dependent types; Liquid types</p>
+<h2>Jevons paradox</h2>
+<p><em>Making a resource cheaper to use can raise total consumption instead of lowering it.</em></p>
+<h3>What it is</h3>
+<p>If a furnace needs less coal per ton of iron, you might expect less coal burned. Jevons argued the opposite: iron gets cheaper, so more is demanded and more furnaces are built. Total coal use rises.</p>
+<h3>Where it comes from</h3>
+<p>William Stanley Jevons, an English economist, published The Coal Question in 1865. Britain worried that its coal would run out. Some hoped more efficient engines would stretch the supply. Jevons answered that efficiency had always increased use, as the steam engine&#x27;s history showed.</p>
+<h3>Why it came up</h3>
+<p>A post titled &quot;We are entering the software singularity&quot; argues that each layer of abstraction cut the friction between wanting software and getting it, and that this widened demand for software. It does not name Jevons. The pattern matches his argument, so that is why I paired them.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Efficiency lowers the cost per unit, which can raise the number of units wanted.</li>
+<li>Jevons wrote: &quot;It is wholly a confusion of ideas to suppose that the economical use of fuel is equivalent to a diminished consumption.&quot;</li>
+<li>Falling demand per furnace was outweighed by more furnaces.</li>
+<li>Whether it holds depends on how elastic demand is; it is not a law of nature.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.econlib.org/library/YPDBooks/Jevons/jvnCQ.html?chapter_num=9">Jevons (1865), The Coal Question, ch. VII, Of the Economy of Fuel</a>, book</p>
+<p><strong>Surfaced in:</strong> <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">We are entering the software singularity (borischerny.com)</a></p>
+<p><strong>Related:</strong> Rebound effect; Price elasticity of demand</p>
+]]></content>
+  </entry>
   <entry>
     <title>Exponential time hypothesis (ETH) · The bitter lesson · Circle of competence</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-23.md</id>
