@@ -4,8 +4,70 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-24T06:03:40Z</updated>
+  <updated>2026-12-25T06:10:00Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Sans-I/O · Philosophical zombie · Shortcut learning</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-25.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-25.md"/>
+    <updated>2026-12-25T06:10:00Z</updated>
+    <content type="html"><![CDATA[
+<h2>Sans-I/O</h2>
+<p><em>The core of a program never does input or output; the caller does.</em></p>
+<h3>What it is</h3>
+<p>A network protocol library that only turns bytes into events and events into bytes. It never opens a socket. Example: an HTTP parser takes the bytes you hand it and returns &quot;request received&quot;. You decide whether they came from a blocking socket, an async loop or a test file.</p>
+<h3>Where it comes from</h3>
+<p>The idea was named in the Python community around 2016, after a PyCon talk by Cory Benfield. The sans-io docs are kept by Brett Cannon. The problem: every library was written twice, once for sync code and once for async code.</p>
+<h3>Why it came up</h3>
+<p>An article on the Roc language calls Roc sans-io by design. Roc has no ambient IO, so effects come only from the host. Its traffic-light example returns &quot;wait 1000 ms&quot; as data instead of sleeping, and the host does the sleeping. That also makes tests deterministic.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Protocol logic is a pure state machine: events in, actions out.</li>
+<li>The caller owns all real IO, so one core serves sync, async and simulated runs.</li>
+<li>This is different from wrapping IO in an abstraction layer; the IO is simply absent.</li>
+<li>Testing needs no clocks or sockets.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://sans-io.readthedocs.io/">Network protocol libraries: Sans-I/O (2016 docs, Brett Cannon, after Benfield&#x27;s PyCon talk)</a>, docs</p>
+<p><strong>Surfaced in:</strong> <a href="https://arjunbajaj.com/roc-is-sans-io/">Roc is sans-io (Arjun Bajaj)</a></p>
+<p><strong>Related:</strong> Functional core, imperative shell; Hexagonal architecture</p>
+<h2>Philosophical zombie</h2>
+<p><em>An imagined being identical to a human in every physical way, yet with no inner experience.</em></p>
+<h3>What it is</h3>
+<p>A zombie walks, talks and says &quot;I feel pain&quot;, and its brain matches yours atom for atom. But there is nothing it is like to be it. The thought experiment asks whether such a being is even possible.</p>
+<h3>Where it comes from</h3>
+<p>Roots run back to Descartes and T. H. Huxley. Robert Kirk developed zombie arguments against physicalism in the 1970s, and David Chalmers used them systematically in 1996. The aim: test whether physical facts alone can explain consciousness.</p>
+<h3>Why it came up</h3>
+<p>Scott Alexander&#x27;s survey post asks why some people find the hard problem of consciousness profound and others dismiss it. He guessed that traits like aphantasia might explain it, but the data showed almost no effect. He mentions a professor who joked that half of people might be zombies.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Conceivable, so possible, so physicalism is false: that is the core argument.</li>
+<li>The weak step is the second one: is whatever we can imagine really possible?</li>
+<li>Hardly anyone thinks zombies exist; they are a tool to isolate what physical facts leave out.</li>
+<li>It is closely tied to qualia, the felt quality of experience.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://plato.stanford.edu/entries/zombies/">Kirk (2003, rev. 2023), Zombies, Stanford Encyclopedia of Philosophy</a>, reference</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.astralcodexten.com/p/the-hard-problem-of-consciousness">Astral Codex Ten, The hard problem of consciousness doesn&#x27;t correlate with anything</a></p>
+<p><strong>Related:</strong> Hard problem of consciousness; Qualia</p>
+<h2>Shortcut learning</h2>
+<p><em>A model passes tests by using a cheap cue instead of the skill you meant.</em></p>
+<h3>What it is</h3>
+<p>A classifier trained to spot cows may learn that cows stand on green grass. It scores well until a cow appears on a beach. The rule worked on the test set but was never the real concept.</p>
+<h3>Where it comes from</h3>
+<p>Robert Geirhos and colleagues described it in 2020 for deep networks, noting the same pattern in animal learning, education and linguistics. The problem: strong benchmark scores kept failing in real settings, and they wanted one name for the shared cause.</p>
+<h3>Why it came up</h3>
+<p>A journalist tested the AI detector Pangram on his own articles. Tiny edits like a changed year, curly apostrophes or hidden characters moved scores a lot. He suspects detectors learn the writing era instead of authorship. The article quotes Pangram&#x27;s own remark: great on the holdout set, terrible in the real world.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Shortcuts are decision rules that do well on standard benchmarks but fail under harder conditions.</li>
+<li>A high test score can mean the test shares the shortcut with the training data.</li>
+<li>The same pattern shows up in people, as students who learn the exam instead of the subject.</li>
+<li>The remedy is tests that break the shortcut, not just more data.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2004.07780">Geirhos et al. (2020), Shortcut Learning in Deep Neural Networks</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/">I spent three months investigating Pangram&#x27;s false positives (XDA)</a></p>
+<p><strong>Related:</strong> Goodhart&#x27;s law; Distribution shift</p>
+]]></content>
+  </entry>
   <entry>
     <title>Ironies of automation · Size-dependent types · Jevons paradox</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-24.md</id>
