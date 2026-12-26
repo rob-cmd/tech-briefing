@@ -4,8 +4,72 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-25T06:10:00Z</updated>
+  <updated>2026-12-26T06:10:00Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Manifold hypothesis · Worse is better · Technological singularity</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-26.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-26.md"/>
+    <updated>2026-12-26T06:10:00Z</updated>
+    <content type="html"><![CDATA[
+<h2>Manifold hypothesis</h2>
+<p><em>Real-world data is high-dimensional on paper but lives on a thin, low-dimensional surface.</em></p>
+<h3>What it is</h3>
+<p>Think of a photo of a face: millions of pixel values, yet only a few things really vary, such as pose, light and expression. The manifold hypothesis says data like this lies near a smooth, low-dimensional surface inside the huge space of all possible pixel combinations. Random pixel noise lands far off that surface; real faces stay close to it.</p>
+<h3>Where it comes from</h3>
+<p>The idea grew in machine learning over the 2000s to explain why learning works at all in very high dimensions. Fefferman, Mitter and Narayanan (2013) asked whether it can be tested: given samples, does a fitting low-dimensional manifold exist? They gave an algorithm with guarantees.</p>
+<h3>Why it came up</h3>
+<p>A Berkeley AI Research post on protecting neural networks in space notes that cosmic particles can flip bits in a chip&#x27;s memory. Its defence, Projection Healing, uses the manifold idea. Corrupted values push internal vectors off the surface the network expects, so damage can be spotted and repaired by projecting back onto it.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>High-dimensional data is mostly empty space; real data fills a tiny sliver.</li>
+<li>The sliver behaves like a smooth surface with few true degrees of freedom.</li>
+<li>Being off the surface is a signal: it can mean noise, error or an outlier.</li>
+<li>It is a hypothesis, and the 2013 paper shows it can be tested statistically.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/1310.0425">Fefferman, Mitter, Narayanan (2013), Testing the Manifold Hypothesis</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/">Hardening Neural Networks for Space (BAIR blog)</a></p>
+<p><strong>Related:</strong> Dimensionality reduction; Sparse autoencoders</p>
+<hr/>
+<h2>Worse is better</h2>
+<p><em>A design philosophy: a simple, slightly flawed system beats a perfect one that ships late.</em></p>
+<h3>What it is</h3>
+<p>Two ways to build software. The “right thing” camp wants correct, consistent and complete before release. The “worse is better” camp ships something simple, even if it leaves gaps. Example: when a Unix system call is interrupted, Unix just returns an error and makes the caller retry, instead of hiding the problem.</p>
+<h3>Where it comes from</h3>
+<p>Richard Gabriel, a Lisp expert, wrote it in 1991 in a Lucid essay. He wanted to explain why Unix and C spread while the more elegant Lisp systems did not. He called the MIT style “the right thing” and the New Jersey style “worse is better”.</p>
+<h3>Why it came up</h3>
+<p>The Grug Brained Developer, a funny essay on complexity, recommends reading Gabriel and its replies. The reading list sits next to its advice to say no to complexity and settle for the simple 80/20 solution.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Implementation simplicity ranks above interface simplicity, correctness and completeness.</li>
+<li>A simple system is easy to port, so it spreads like a virus.</li>
+<li>Users can later grow it towards the right thing.</li>
+<li>Gabriel himself exaggerated the view and later argued with himself about it.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.dreamsongs.com/WIB.html">Gabriel (1991), Lisp: Good News, Bad News, How to Win Big</a>, essay</p>
+<p><strong>Surfaced in:</strong> <a href="https://news.ycombinator.com/item?id=51049398">The Grug Brained Developer (HN thread)</a></p>
+<p><strong>Related:</strong> Unix philosophy; Minimum viable product</p>
+<hr/>
+<h2>Technological singularity</h2>
+<p><em>A point where smarter-than-human minds make the future unpredictable from where we stand.</em></p>
+<h3>What it is</h3>
+<p>A prediction wall in thinking about the future. Vinge’s claim: once minds exist that are smarter than us, and can design better minds, we cannot model what follows, the way a dog cannot model a city’s economy. He listed four routes: self-aware computers, intelligent networks, human-computer merging and biological enhancement.</p>
+<h3>Where it comes from</h3>
+<p>Mathematician and science-fiction author Vernor Vinge presented it in 1993 at a NASA symposium and printed it in Whole Earth Review. He borrowed the word from physics, where models break down at a singularity. He guessed it would arrive between 2005 and 2030.</p>
+<h3>Why it came up</h3>
+<p>The essay was reposted on Hacker News on Boxing Day. Commenters argue over whether the singularity is a real event or a feeling. One says it “is in the mind”. Others point to fast AI progress and expect a sudden takeoff once AI can train itself, while sceptics say models only recombine what they were trained on.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>The core claim is about limits of prediction, not only fast progress.</li>
+<li>Self-improving intelligence feeds on itself, so change speeds up.</li>
+<li>Competition makes it hard to stop, so he called it nearly unavoidable.</li>
+<li>His date forecast is checkable, which makes the essay unusually honest.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://mindstalk.net/vinge/vinge-sing.html">Vinge (1993), The Coming Technological Singularity</a>, essay</p>
+<p><strong>Surfaced in:</strong> <a href="https://news.ycombinator.com/item?id=51056536">The Coming Technological Singularity, Vernor Vinge (1993) (HN thread)</a></p>
+<p><strong>Related:</strong> Intelligence explosion; Event horizon</p>
+]]></content>
+  </entry>
   <entry>
     <title>Sans-I/O · Philosophical zombie · Shortcut learning</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-25.md</id>
