@@ -4,8 +4,71 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-26T06:10:00Z</updated>
+  <updated>2026-12-27T06:03:15Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Attribution patching · Allotment routing table (ART) · Wait calculation</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-27.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-27.md"/>
+    <updated>2026-12-27T06:03:15Z</updated>
+    <content type="html"><![CDATA[
+<h2>Attribution patching</h2>
+<p><em>A cheap gradient trick that guesses which parts of a neural network matter for an answer.</em></p>
+<h3>What it is</h3>
+<p>Researchers want to know which neurons or attention heads cause a model's answer. The slow way is activation patching: copy one internal value from a "clean" run into a "corrupted" run and see whether the answer flips. Attribution patching estimates the effect of every possible patch at once, using gradients. Example: swap a C program with a buffer overflow for its fixed twin, and rank all neurons by how much they explain the change in the model's verdict.</p>
+<h3>Where it comes from</h3>
+<p>Neel Nanda described it in 2022 and 2023 in his interpretability writing. Real patching needs one forward pass per patch, which is hopeless for large models with millions of neurons. His trick treats the corrupted run as locally linear, so two forward passes and one backward pass cover everything.</p>
+<h3>Why it came up</h3>
+<p>A LessWrong post asks whether buffer overflow detection is "clean" in Qwen3-32B. The author built pairs of short C programs that differ only in a bounds issue. Attribution patching ranked neurons and found a 56-neuron cluster. Switching it off removed about two thirds of the verdict. The author warns that this is one model and synthetic code only.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Assume the model is roughly a straight line around the corrupted run.</li>
+<li>Effect of a patch is about gradient times (clean minus corrupted activation).</li>
+<li>Tens of thousands of times faster than patching one by one.</li>
+<li>It breaks on large activations and LayerNorm, and misses interactions, so it only proposes suspects.</li>
+<li>Suspects are then checked with real patching or ablation.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.neelnanda.io/mechanistic-interpretability/attribution-patching">Nanda (2023), Attribution Patching: Activation Patching At Industrial Scale</a>, essay</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b">Is buffer overflow detection already clean in Qwen3-32B? (LessWrong)</a></p>
+<p><strong>Related:</strong> Activation patching, Causal scrubbing</p>
+<h2>Allotment routing table (ART)</h2>
+<p><em>A router lookup table that stores every possible prefix as a slot in a complete binary tree.</em></p>
+<h3>What it is</h3>
+<p>A router must find the most specific matching network prefix for an IP address. This is called longest-prefix match. ART gives every possible prefix a fixed array index. Example with 4-bit addresses: prefix 8/1 gets index 3 and 8/2 gets index 6. The array doubles as a complete binary tree, where the parent of index i is i/2. Finding the best match is then walking up a few steps.</p>
+<h3>Where it comes from</h3>
+<p>Donald Knuth sketched the idea. Yoichi Hariguchi published it in 2002 while at Cisco, as a freely usable alternative to patented multibit-trie methods. It became the forwarding table in OpenBSD.</p>
+<h3>Why it came up</h3>
+<p>A guide to BART, a Go library, explains how it reaches lookups of roughly 10 to 40 nanoseconds on over a million IPv4 prefixes. BART builds on ART and shrinks it with bitsets and popcount, so a node stores only its occupied slots. The post lays out the trade-off between speed and memory.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>A formula maps (address, prefix length) to one array index.</li>
+<li>That index scheme is also a binary tree, so parents are the shorter prefixes.</li>
+<li>Multi-level versions consume the address in chunks (strides).</li>
+<li>Later work compresses the sparse arrays instead of changing the idea.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://github.com/hariguchi/art">Hariguchi (2002), ART: Allotment Routing Table</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://gaissmai.github.io/bart/">How BART Works</a></p>
+<p><strong>Related:</strong> Longest-prefix match, Multibit trie</p>
+<h2>Wait calculation</h2>
+<p><em>Why waiting for better technology can be irrational: there is a latest sensible moment to leave.</em></p>
+<h3>What it is</h3>
+<p>Suppose you could start a very long trip now with a slow ship, but ships keep getting faster. Should you wait? Kennedy's model says there is a minimum total time to arrive. For Barnard's Star, with travel speed doubling every 100 years, he finds about 1069 years from now. Leave later than that point and you arrive later, even though ships keep improving.</p>
+<h3>Where it comes from</h3>
+<p>Andrew Kennedy published it in the Journal of the British Interplanetary Society in 2006. It addresses the "incentive trap": the fear that a later ship will overtake yours, so nobody leaves. His simple growth equations show the trap ends at a definite moment.</p>
+<h3>Why it came up</h3>
+<p>A Hacker News thread asks why everyone builds something while nobody uses anything. One commenter argues that models improve so fast that a long project may be overtaken by a newer model, and borrows the "wait calculation" from interstellar travel to describe it. Others reply that scope grows as tools improve.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Waiting pays only while progress is fast enough to catch up on the delay.</li>
+<li>Total time has a minimum, and after it later means later.</li>
+<li>If growth slows, the best moment shifts far out, so a bet on endless speedups is risky.</li>
+<li>It assumes smooth exponential growth. Real jumps or stalls can break it.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.gwern.net/doc/statistics/decision/2006-kennedy.pdf">Kennedy (2006), Interstellar Travel: The Wait Calculation and the Incentive Trap of Progress</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://news.ycombinator.com/item?id=51061881">Tell HN: Everyone is building something and no one is using anything</a></p>
+<p><strong>Related:</strong> Optimal stopping, Incentive trap</p>
+]]></content>
+  </entry>
   <entry>
     <title>Manifold hypothesis · Worse is better · Technological singularity</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-26.md</id>
