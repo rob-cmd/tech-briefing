@@ -4,8 +4,72 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-27T06:03:15Z</updated>
+  <updated>2026-12-28T06:03:12Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Git dumb protocol · Parallel prefix scan · Knowledge-telling vs knowledge-transforming</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-28.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-28.md"/>
+    <updated>2026-12-28T06:03:12Z</updated>
+    <content type="html"><![CDATA[
+<h2>Git dumb protocol</h2>
+<p><em>Serving a Git repository from plain static files, with no Git software on the server.</em></p>
+<h3>What it is</h3>
+<p>Git can clone a repository over HTTP without any Git program running on the server. The client just asks for ordinary files, one GET at a time. Example: <code>git clone http://server/repo.git</code> first fetches <code>info/refs</code>, then <code>HEAD</code>, then walks the commits by requesting <code>objects/ca/82a6...</code> one by one.</p>
+<h3>Where it comes from</h3>
+<p>The Pro Git book describes it as the original read-only HTTP transport. It solved the problem of sharing a repository from any cheap web host. The authors note it is now "fairly rarely used" because it is hard to secure or make private, and the smart protocol replaced it.</p>
+<h3>Why it came up</h3>
+<p>Simon Willison linked Alex Chan's post about moving public projects off GitHub onto static hosting. Chan publishes Git repos with a static site generator, relying on this protocol. Willison's own post is short and points to the Pro Git chapter for the details.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>The repository on disk is the wire format: refs, commits and trees are just files.</li>
+<li>If an object is not a loose file (404), the client falls back to packfiles listed in <code>objects/info/packs</code>.</li>
+<li><code>git update-server-info</code> writes the index files a dumb client needs.</li>
+<li>No server logic means no access control and no efficient negotiation, so whole packfiles get downloaded.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://git-scm.com/book/en/v2/Git-Internals-Transfer-Protocols">Chacon &amp; Straub (2014), Pro Git: Transfer Protocols</a>, book</p>
+<p><strong>Surfaced in:</strong> <a href="https://simonwillison.net/2026/Dec/27/git-repos-static/">Publishing Git repos with a static site generator (Simon Willison&#x27;s link post)</a></p>
+<p><strong>Related:</strong> Smart HTTP protocol, content-addressable storage</p>
+<hr/>
+<h2>Parallel prefix scan</h2>
+<p><em>Computing all running totals at once, in parallel, for any associative operation.</em></p>
+<h3>What it is</h3>
+<p>A scan takes a list and returns, for each position, the combination of everything before it. With addition, [3 1 7 0 4 1 6 3] becomes [0 3 4 11 11 15 16 22]. It looks sequential, yet it can be done in about log n parallel steps, using a tree: sum upward, then pass values back down.</p>
+<h3>Where it comes from</h3>
+<p>The chapter on GPU scan by Harris, Sengupta and Owens (2007) presents the work-efficient tree method usually credited to Blelloch. The naive parallel version does O(n log n) additions. The tree method does O(n), so a GPU is not wasting effort.</p>
+<h3>Why it came up</h3>
+<p>A Hacker News post builds a JSON parser for GPUs. Its first step marks which bytes are inside strings, which seems to depend on every earlier byte. The author gives each byte a state-transition function, notes these compose associatively, and runs a prefix scan over them.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Works for any associative operator with an identity, not just addition.</li>
+<li>Up-sweep builds partial sums in a tree; down-sweep distributes them.</li>
+<li>Turns apparently sequential state machines into parallel work, by scanning function composition.</li>
+<li>Basis for stream compaction, radix sort and histograms.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda">Harris, Sengupta &amp; Owens (2007), GPU Gems 3, ch. 39: Parallel Prefix Sum (Scan) with CUDA</a>, book</p>
+<p><strong>Surfaced in:</strong> <a href="http://chunkofcoal.com/posts/gpu-json/">JSON Huang: an algorithm for parsing JSON on GPUs</a></p>
+<p><strong>Related:</strong> Monoid, stream compaction</p>
+<hr/>
+<h2>Knowledge-telling vs knowledge-transforming</h2>
+<p><em>Two ways of writing: dump what you know, or let writing reshape what you think.</em></p>
+<h3>What it is</h3>
+<p>Bereiter and Scardamalia described two models of composing. In knowledge-telling, the writer retrieves what they know about a topic and writes it down. In knowledge-transforming, the writer works on two problems at once: what is true, and what will persuade. Example: needing a stronger argument leads to a hunt for an example, which makes the writer revise their own belief.</p>
+<h3>Where it comes from</h3>
+<p>Carl Bereiter and Marlene Scardamalia proposed the models in the 1980s, in a 1987 book and related papers. They wanted to explain why expert and novice writers differ in kind, not only in degree. A single model with more or less skill could not capture it.</p>
+<h3>Why it came up</h3>
+<p>Lynn Hunt's essay in Perspectives on History argues that writing is not transcribing finished thoughts: "Thought does emerge from writing." It does not name these models. They are the research framework for that same experience of discovery.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Telling: topic cues trigger memory, memory goes straight to text.</li>
+<li>Transforming: a content space and a rhetorical space push problems into each other.</li>
+<li>That back-and-forth is proposed to explain the surprise experts report while writing.</li>
+<li>Novices mostly use telling; experts can use both.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://eric.ed.gov/?id=ED279025">Bereiter &amp; Scardamalia (1987), The Psychology of Written Composition</a>, book</p>
+<p><strong>Surfaced in:</strong> <a href="https://www.historians.org/perspectives-article/how-writing-leads-to-thinking-february-2010/">Lynn Hunt, How Writing Leads to Thinking (2010)</a></p>
+<p><strong>Related:</strong> Writing to learn, inert knowledge</p>
+]]></content>
+  </entry>
   <entry>
     <title>Attribution patching · Allotment routing table (ART) · Wait calculation</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-27.md</id>
