@@ -4,8 +4,72 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-29T06:03:23Z</updated>
+  <updated>2026-12-30T06:05:00Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Legibility · Row polymorphism · Knowledge distillation</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-30.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-30.md"/>
+    <updated>2026-12-30T06:05:00Z</updated>
+    <content type="html"><![CDATA[
+<h2>Legibility (Seeing Like a State)</h2>
+<p><em>Why governments simplify society so they can see it, count it and tax it.</em></p>
+<h3>What it is</h3>
+<p>Legibility means making a messy society readable from above. A state cannot tax or plan for people it cannot name, count or locate. So it standardises: fixed family names, censuses, uniform measures, mapped land. The catch is that the tidy picture leaves out what does not fit the form. Example: Scott discusses Tanzania's planned ujamaa villages. They were laid out in neat grids that ignored how people actually farmed and lived.</p>
+<h3>Where it comes from</h3>
+<p>James C. Scott, a Yale political scientist and anthropologist, published <em>Seeing Like a State</em> in 1998. He asked why large top-down improvement schemes (Soviet collectivization, Brasília, Tanzanian villagization) so often ended in disaster. His answer combines four things: a state that orders society, faith in science ("high modernism"), willingness to use force, and a weak civil society.</p>
+<h3>Why it came up</h3>
+<p>A commenter list in the Ask HN thread "Best short but information dense books?" names Scott's book next to the tags "legibility" and "high modernism". The thread is mostly a pile of recommendations, from Gödel's proof to Quine, and this one stood out as a concept rather than a title.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>To govern a thing, you first have to reduce it to a form you can read.</li>
+<li>The reduction is a model, and plans made on the model ignore everything it left out.</li>
+<li>Local, practical knowledge often holds what the schematic view cannot see.</li>
+<li>Failure needs more than a simplified view: it also needs power and no one able to say no.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://yalebooks.yale.edu/book/9780300078152/seeing-like-a-state/">Scott (1998), Seeing Like a State</a>, book (publisher page read)</p>
+<p><strong>Surfaced in:</strong> <a href="https://news.ycombinator.com/item?id=51109767">Ask HN: Best short but information dense books?</a></p>
+<p><strong>Related:</strong> High modernism; Chesterton&#x27;s fence</p>
+<hr/>
+<h2>Row polymorphism</h2>
+<p><em>A type system trick: a function accepts any record that has the fields it needs.</em></p>
+<h3>What it is</h3>
+<p>Row polymorphism lets a function say "give me any record with a name field" without banning other fields. The type has a hole, called a row variable, that stands for "and whatever else is there". Example: a function that reads `name` can be called on a user with age and email, or on a pet with only a name. Its type is roughly `{name: String | r} -&gt; String`.</p>
+<h3>Where it comes from</h3>
+<p>The idea of typing records with rows goes back to Mitchell Wand in the late 1980s. Rémy added information about which fields are present. Gaster and Jones (1996) combined rows with extensible records and variants in a practical type system for ML and Haskell-like languages. The problem: strict record types were either too rigid or needed object-style subtyping.</p>
+<h3>Why it came up</h3>
+<p>The post "Building a Statically Typed Shell" describes a shell where commands are type-checked by their structure, so a function can take any record with at least a `name` field. The author never uses the term row polymorphism. The example is exactly its idea, which is why it is named here.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Types describe the shape a function needs, not a full named record type.</li>
+<li>A row variable stands for the fields the function does not care about.</li>
+<li>Extra fields stay in the type, so nothing is lost on the way through.</li>
+<li>The same trick works for variants (tagged unions), in the other direction.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://web.cecs.pdx.edu/~mpj/pubs/polyrec.html">Gaster &amp; Jones (1996), A Polymorphic Type System for Extensible Records and Variants</a>, paper (abstract page read)</p>
+<p><strong>Surfaced in:</strong> <a href="https://crowdhailer.me/2026-12-29/statically-typed-shell/">Building a Statically Typed Shell</a></p>
+<p><strong>Related:</strong> Structural typing; Algebraic effects</p>
+<hr/>
+<h2>Knowledge distillation</h2>
+<p><em>Training a small model to imitate a big one, using its soft probabilities.</em></p>
+<h3>What it is</h3>
+<p>Distillation compresses a large model, or an ensemble, into a small one. The small model is not trained only on right answers. It is trained to copy the big model's full probability list. Example: for a picture of a BMW, the big model gives a tiny chance of "garbage truck" and a far tinier one of "carrot". That ranking of wrong answers carries information a plain label lacks.</p>
+<h3>Where it comes from</h3>
+<p>Hinton, Vinyals and Dean described it in a 2015 paper, building on earlier compression work by Caruana and colleagues. The problem: ensembles predict well but are too costly to deploy. They raise the softmax "temperature" so small probabilities become visible, then train the small model on those soft targets.</p>
+<h3>Why it came up</h3>
+<p>Google's post on an intrusion into a Gemini test environment says attackers repeatedly try to access, "distill" or exfiltrate model code. It names anti-distillation sampling as a defence but does not explain either term. That sent me to the origin of the word.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Soft targets (full probability lists) teach more per example than hard labels.</li>
+<li>A higher temperature flattens the output so the small probabilities show.</li>
+<li>The student can be trained on the teacher&#x27;s outputs alone, which is why copying via an API is a worry.</li>
+<li>Hard labels can be mixed in, but the soft part needs its gradients scaled by T squared.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/1503.02531">Hinton, Vinyals &amp; Dean (2015), Distilling the Knowledge in a Neural Network</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Unauthorized exfiltration from a testing environment (Google)</a></p>
+<p><strong>Related:</strong> Model compression; Ensemble learning</p>
+]]></content>
+  </entry>
   <entry>
     <title>Memory fences · Mistake theory vs. conflict theory · Intelligence explosion</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-29.md</id>
