@@ -4,8 +4,72 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-30T06:05:00Z</updated>
+  <updated>2026-12-31T06:10:00Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Busy Beaver function · Multi-armed bandit · Quickening</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-31.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-31.md"/>
+    <updated>2026-12-31T06:10:00Z</updated>
+    <content type="html"><![CDATA[
+<h2>Busy Beaver function</h2>
+<p><em>A contest to build the longest-running Turing machine that still stops.</em></p>
+<h3>What it is</h3>
+<p>Pick a tiny Turing machine with n instructions. Start it on a blank tape. If it eventually halts, count the ones it left behind. The Busy Beaver value for n is the highest score any halting machine can reach. Example: in 1962 the best 3-card machine left six ones on the tape. Nobody could yet say whether six was the maximum.</p>
+<h3>Where it comes from</h3>
+<p>Tibor Radó, a Hungarian-American mathematician, invented the game in 1962. He wanted a simple way to introduce beginners to Turing machines. It turned into a clean example of a function that grows faster than any computable function. To know the exact values you would have to decide for every machine whether it halts, and that cannot be done.</p>
+<h3>Why it came up</h3>
+<p>Nick Drozd reports a new record for the &quot;beeping&quot; variant, which Scott Aaronson proposed in 2020. It asks about machines that merely settle into a final loop, not ones that stop. A 3-state, 3-colour machine now beats 10↑↑↑3 steps, a number far beyond astronomical. The post explains the plain Busy Beaver first, then why the beeping version is even harder to pin down.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>The score is easy to check for one machine: just run it. Finding the best machine is the hard part.</li>
+<li>Some machines run for absurdly long before halting, so you cannot just wait and see.</li>
+<li>The values grow faster than any formula you can write down as a program.</li>
+<li>Each new size gives a new unknown number, and proving it takes real mathematics.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://ieeexplore.ieee.org/document/6769603">Radó (1962), On non-computable functions</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html">Drozd: BBB(3, 3) &gt; 10 ↑↑↑ 3</a></p>
+<p><strong>Related:</strong> Halting problem, Turing machine</p>
+<hr/>
+<h2>Multi-armed bandit</h2>
+<p><em>Choosing repeatedly between options with unknown payoffs: try new ones or stick with the best?</em></p>
+<h3>What it is</h3>
+<p>You face several slot machines. Each pays out at its own unknown average rate. You get, say, 1000 pulls. Pull the best-looking lever every time and you may never discover a better one. Test everything forever and you waste pulls. That tension is called exploration versus exploitation. Doctors choosing between experimental treatments face the same shape of problem.</p>
+<h3>Where it comes from</h3>
+<p>Herbert Robbins, an American mathematician, studied the two-armed version in 1952 in a paper on sequential design of experiments. The question: how should the next trial depend on the results so far? Since then it has grown into a core part of reinforcement learning, and it also shapes how online experiments are run.</p>
+<h3>Why it came up</h3>
+<p>Michael Shi&#x27;s post compares prompting an AI design tool with &quot;try again&quot; to pulling a slot machine lever and hoping for a better result. His point is that clear opinions steer the result, while repeated random pulls do not. The slot-machine image is the same one the bandit problem is named after.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Always picking the current best (&quot;greedy&quot;) exploits what you know but can lock you onto a worse option.</li>
+<li>A simple fix, epsilon-greedy: mostly pick the best, but with small probability pick at random.</li>
+<li>Exploring costs reward now and pays back later, so it matters most when many pulls remain.</li>
+<li>Optimal balancing is hard in general, so practical methods settle for balancing at all.</li>
+</ul>
+<p><strong>Source:</strong> <a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton &amp; Barto (2018), Reinforcement Learning: An Introduction, ch. 2</a>, book</p>
+<p><strong>Surfaced in:</strong> <a href="https://michaelshi.me/blog/rig-the-slot-machine">Shi: Rig the Slot Machine</a></p>
+<p><strong>Related:</strong> Exploration vs. exploitation, Reinforcement learning</p>
+<hr/>
+<h2>Quickening</h2>
+<p><em>An interpreter rewrites its own instructions while running, swapping generic ones for faster specialised ones.</em></p>
+<h3>What it is</h3>
+<p>A bytecode interpreter runs a program step by step. A generic instruction like ADD must check what types it gets every time. Quickening replaces it, after seeing two integers, with a version such as INCA_LONG_ADD that assumes integers. Example from Brunthaler&#x27;s Python work: BINARY_ADD in a sum(3, 4) function becomes an integer-only add after the first run.</p>
+<h3>Where it comes from</h3>
+<p>The idea is old and appears in Java virtual machine work. Stefan Brunthaler extended it in the 2010s with inline caching and then &quot;multi-level&quot; quickening for Python. The problem: fast just-in-time compilers are complex and need memory that is writable and executable. Quickening speeds up a plain interpreter without generating machine code.</p>
+<h3>Why it came up</h3>
+<p>A post on ARM&#x27;s Jazelle, hardware that ran Java bytecode directly, found an undocumented register. It enables nine families of &quot;quickened&quot; opcodes: simpler, faster forms a JVM can swap in once a field or constant has been resolved. That sent me to the origin of the term.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Replace an instruction at run time with a specialised twin of itself.</li>
+<li>Guess from observed types, and fall back to the generic form if the guess fails.</li>
+<li>No machine code is generated, so no writable-and-executable memory is needed.</li>
+<li>Doing it in several levels compounds the gain: the paper reports up to 5.5× for CPython.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2109.02958">Brunthaler (2021), Multi-Level Quickening: Ten Years Later</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://fractalfir.github.io/generated_html/jazelle.html">ARMing Java: digging into an obscure hardware JVM</a></p>
+<p><strong>Related:</strong> Inline caching, Bytecode interpreter</p>
+]]></content>
+  </entry>
   <entry>
     <title>Legibility · Row polymorphism · Knowledge distillation</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-30.md</id>
