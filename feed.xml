@@ -4,8 +4,73 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2026-12-31T06:10:00Z</updated>
+  <updated>2027-01-01T06:10:00Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Conway&#x27;s law · Premortem · Matryoshka representation learning</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2027-01-01.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2027-01-01.md"/>
+    <updated>2027-01-01T06:10:00Z</updated>
+    <content type="html"><![CDATA[
+<h2>Conway&#x27;s law</h2>
+<p><em>The design of a system copies the communication structure of the group that built it.</em></p>
+<h3>What it is</h3>
+<p>Conway&#x27;s law says that a team&#x27;s product mirrors the team&#x27;s own lines of communication. Example: a contractor split eight people into groups of five and three to build a COBOL and an ALGOL compiler. The result was a five-phase compiler and a three-phase compiler.</p>
+<h3>Where it comes from</h3>
+<p>Melvin Conway, a computer scientist, wrote it up in 1967 in the paper &quot;How Do Committees Invent?&quot;. He wanted to explain why large systems tend to fall apart during development. Fred Brooks later gave it the name &quot;Conway&#x27;s law&quot; in The Mythical Man-Month.</p>
+<h3>Why it came up</h3>
+<p>A Hacker News thread debated what the law really says. One commenter restated it: poorly talking microservice teams produce a poorly coordinated distributed system. Another added that many software design patterns are really ways to manage team communication in technical clothing.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Every interface between two parts needs the two groups behind them to talk.</li>
+<li>So the graph of the system and the graph of the organisation end up matching.</li>
+<li>A team&#x27;s structure limits which designs it can even consider.</li>
+<li>Communication paths grow roughly with the square of headcount, so adding people adds friction.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.melconway.com/Home/Committees_Paper.html">Conway (1968), How Do Committees Invent?</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://news.ycombinator.com/item?id=50686263">Hacker News comment thread on Conway&#x27;s law</a></p>
+<p><strong>Related:</strong> Brooks&#x27;s law; Team Topologies&#x27; inverse Conway manoeuvre</p>
+<hr/>
+<h2>Premortem</h2>
+<p><em>Imagine the project has already failed, then explain why it did.</em></p>
+<h3>What it is</h3>
+<p>A premortem is a planning exercise. Before a big decision, everyone is told: &quot;It is a year later and the project was a disaster. Write down why.&quot; Example: a team launching a product writes specific stories such as a pricing error or a competitor&#x27;s move.</p>
+<h3>Where it comes from</h3>
+<p>Psychologist Gary Klein developed it and described it in Harvard Business Review in 2007. It builds on 1989 research on &quot;prospective hindsight&quot; by Mitchell, Russo and Pennington, which found that imagining an event as already happened helps people find more reasons for it. It solves a social problem: in planning meetings, doubters stay quiet.</p>
+<h3>Why it came up</h3>
+<p>The Farnam Street article on Daniel Kahneman&#x27;s advice for better decisions calls the premortem his most valuable technique. It says people judge other people&#x27;s plans more realistically than their own, and imagined failure gives you that outside view. It also makes doubt feel like part of the exercise, not disloyalty.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Failure is treated as a fact, so the question becomes &quot;why&quot;, not &quot;whether&quot;.</li>
+<li>Concrete causes count; vague worries do not.</li>
+<li>Skeptics can speak without looking disloyal.</li>
+<li>One vivid failure story is easier to produce than a list of generic risks.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://hbr.org/2007/09/performing-a-project-premortem">Klein (2007), Performing a Project Premortem</a>, essay</p>
+<p><strong>Surfaced in:</strong> <a href="https://fs.blog/kahneman-better-decisions">Farnam Street: Kahneman on better decisions</a></p>
+<p><strong>Related:</strong> Prospective hindsight; reference class forecasting</p>
+<hr/>
+<h2>Matryoshka representation learning</h2>
+<p><em>Train an embedding so that its first few numbers already work on their own.</em></p>
+<h3>What it is</h3>
+<p>An embedding turns a text into a list of numbers, for example 768 of them. A Matryoshka embedding is trained so you can cut the list short and still get a useful one, like nesting dolls. In one test, 64 numbers kept 98.4% of the quality of the full 768.</p>
+<h3>Where it comes from</h3>
+<p>Aditya Kusupati and colleagues published it in 2022. Fixed-size embeddings are often too big or too small for the task at hand, and one model had to be retrained for each size. Their idea: train one model that works at many sizes.</p>
+<h3>Why it came up</h3>
+<p>Hugging Face&#x27;s introduction explains the training trick. The loss is computed on the full embedding and on several truncated versions, and the results are added. That pushes the model to put the most important information first. The post shows a 12x size reduction with a small quality drop.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>The loss is applied at several cut-off sizes, for example 768, 512, 256, 128, 64.</li>
+<li>Early dimensions carry coarse information, later ones add detail.</li>
+<li>Shorter vectors save storage and speed up search.</li>
+<li>After cutting, the vector should be re-normalised.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2205.13147">Kusupati et al. (2022), Matryoshka Representation Learning</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://huggingface.co/blog/matryoshka">Hugging Face: Introduction to Matryoshka Embedding Models</a></p>
+<p><strong>Related:</strong> Embeddings; coarse-to-fine representations</p>
+
+]]></content>
+  </entry>
   <entry>
     <title>Busy Beaver function · Multi-armed bandit · Quickening</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2026-12-31.md</id>
