@@ -4,8 +4,72 @@
   <id>https://github.com/rob-cmd/tech-briefing</id>
   <link href="https://github.com/rob-cmd/tech-briefing"/>
   <link rel="self" href="https://raw.githubusercontent.com/rob-cmd/tech-briefing/main/feed.xml"/>
-  <updated>2027-01-01T06:10:00Z</updated>
+  <updated>2027-01-02T06:03:24Z</updated>
   <author><name>Tech-Briefing</name></author>
+  <entry>
+    <title>Tomasulo&#x27;s algorithm · PageRank · Theory of constraints</title>
+    <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2027-01-02.md</id>
+    <link href="https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2027-01-02.md"/>
+    <updated>2027-01-02T06:03:24Z</updated>
+    <content type="html"><![CDATA[
+<h2>Tomasulo&#x27;s algorithm</h2>
+<p><em>How a processor runs instructions out of order without getting wrong answers.</em></p>
+<h3>What it is</h3>
+<p>A processor can start an instruction as soon as its inputs are ready, even if earlier instructions are still waiting. Example: a slow memory load stalls, so an independent addition behind it runs first. Each waiting instruction sits in a &quot;reservation station&quot; and listens on a shared &quot;common data bus&quot; for the result it needs.</p>
+<h3>Where it comes from</h3>
+<p>Robert Tomasulo described it in 1967 for the floating-point unit of the IBM System/360 Model 91. The machine had several arithmetic units, but programs kept them idle because of dependencies between instructions. Tomasulo&#x27;s fix lets the hardware look ahead about eight instructions and reorder work itself.</p>
+<h3>Why it came up</h3>
+<p>A Hacker News post showed OoOpsie, an interactive simulator of out-of-order cores that runs real machine code cycle by cycle. One of its tours recreates the Model 91 and compares its loop timing with the paper (12 cycles in the simulator, 11 in the paper). It also shows register renaming, in-order retirement and branch speculation.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Every result gets a tag, so waiting instructions know which value they need.</li>
+<li>The common data bus broadcasts a finished result to all waiting units at once.</li>
+<li>Tags rename registers, which removes false dependencies between instructions.</li>
+<li>Hardware, not the programmer, finds the parallelism.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.cs.virginia.edu/evans/greatworks/tomasulo.pdf">Tomasulo (1967), An Efficient Algorithm for Exploiting Multiple Arithmetic Units</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://ooopsie.dev/">Show HN: OoOpsie, out-of-order pipeline simulator</a></p>
+<p><strong>Related:</strong> Register renaming; reorder buffer</p>
+<hr/>
+<h2>PageRank</h2>
+<p><em>A page is important if important pages link to it; solved as an eigenvector.</em></p>
+<h3>What it is</h3>
+<p>PageRank gives every web page a score based on who links to it. A link from an important page counts more than one from an obscure page. Example: in a four-page web, a page linked from the best-linked page outranks a page with the same number of links from a minor one.</p>
+<h3>Where it comes from</h3>
+<p>Sergey Brin and Larry Page developed it at Stanford in the late 1990s for Google. Early search engines returned pages that merely matched the words. Links were a way to measure importance from outside the page itself. The definition looks circular, since scores depend on scores, but it is a linear algebra problem with a solution.</p>
+<h3>Why it came up</h3>
+<p>A Hacker News thread discussed the paper &quot;The $25B Eigenvector&quot; (2006), which teaches PageRank as linear algebra. Commenters explained it as the stationary distribution of a random surfer clicking links forever. That answers the charge of circularity. Others noted that Google now likely uses it as one signal among many.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Each page splits one vote evenly among the pages it links to.</li>
+<li>The scores are the leading eigenvector of the link matrix.</li>
+<li>A damping term (about 0.15 reportedly) mixes in random jumps, so the answer is unique.</li>
+<li>Pages with no outgoing links (&quot;dangling nodes&quot;) need special handling.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.rose-hulman.edu/~bryan/googleFinalVersionFixed.pdf">Bryan &amp; Leise (2006), The $25,000,000,000 Eigenvector: The Linear Algebra Behind Google</a>, paper</p>
+<p><strong>Surfaced in:</strong> <a href="https://news.ycombinator.com/item?id=51140829">HN: The $25B Eigenvector (2006)</a></p>
+<p><strong>Related:</strong> Markov chain; eigenvector centrality</p>
+<hr/>
+<h2>Theory of constraints</h2>
+<p><em>Every system is limited by one bottleneck; improving anything else is wasted effort.</em></p>
+<h3>What it is</h3>
+<p>The theory says a system&#x27;s output is set by its single tightest constraint. Example: in a factory, one slow machine sets the pace. Making other machines faster only piles up unfinished work in front of it. So you find the constraint, squeeze the most from it, and make everything else serve it.</p>
+<h3>Where it comes from</h3>
+<p>Eliyahu Goldratt, an Israeli physicist turned management thinker, presented it in the 1984 business novel <em>The Goal</em>, written with Jeff Cox. It addressed factories that kept every machine busy yet still shipped late. The five focusing steps are: identify the constraint, exploit it, subordinate everything else, elevate it, then repeat because a new constraint appears.</p>
+<h3>Why it came up</h3>
+<p>A blog post on the Hacker News front page asks whether software&#x27;s bottleneck is demand rather than supply. App-store data shows apps being added faster while downloads barely move. It never names the theory, but its argument is a bottleneck argument: faster coding cannot help if the constraint sits elsewhere.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Only the constraint&#x27;s output counts. An hour lost there is lost for the whole system.</li>
+<li>Non-constraints should not run flat out. Extra output just becomes work in progress.</li>
+<li>Spending money on the constraint comes last, after using it fully.</li>
+<li>Fixing one constraint moves it elsewhere, so the search restarts.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://repository.up.ac.za/server/api/core/bitstreams/27a91d35-9d8f-4f16-8112-f7580ee3504f/content">Goldratt &amp; Cox (1984), The Goal</a>, book (the five steps were read as quoted from the 1992 edition in this academic paper)</p>
+<p><strong>Surfaced in:</strong> <a href="https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/">What if the bottleneck is software demand, not supply?</a></p>
+<p><strong>Related:</strong> Little&#x27;s law; Jevons paradox</p>
+]]></content>
+  </entry>
   <entry>
     <title>Conway&#x27;s law · Premortem · Matryoshka representation learning</title>
     <id>https://github.com/rob-cmd/tech-briefing/blob/main/ausgaben/2027-01-01.md</id>
